@@ -65,7 +65,7 @@ var fe = "geodesyGroup", b = "geodesyLayerId", pe = "https://data.geopf.fr/wms-v
 		title: "Toutes les données géodésiques",
 		shortLabel: "Toutes"
 	}
-], S = "TOUT", he = x.filter((e) => e.id !== S).map((e) => e.id), ge = x.filter((e) => e.id !== S), _e = [S], ve = x.map((e) => e.id), ye = x[0].wmsLayer, be = x[0].style, xe = "https://data.geopf.fr/annexes/geodesie/gdp/GDP_RGP2.txt", Se = [
+], S = "TOUT", he = x.filter((e) => e.id !== S).map((e) => e.id), ge = x.filter((e) => e.id !== S), _e = [S], et = x.map((e) => e.id), tt = x[0].wmsLayer, nt = x[0].style, rt = "https://data.geopf.fr/annexes/geodesie/gdp/GDP_RGP2.txt", it = [
 	"nom",
 	"cadence",
 	"commune",
@@ -75,20 +75,20 @@ var fe = "geodesyGroup", b = "geodesyLayerId", pe = "https://data.geopf.fr/wms-v
 	"hauteur",
 	"info",
 	"dispo"
-], Ce = [{
+], at = [{
 	id: "GDP_RGP2",
 	title: "Stations GNSS permanentes (RGP)",
 	shortLabel: "RGP",
-	url: xe,
+	url: rt,
 	format: "gdp-rgp2",
-	attributeKeys: Se,
+	attributeKeys: it,
 	titleKeys: ["nom", "commune"]
-}], we = Ce.map((e) => e.id), Te = "https://data.geopf.fr/private/wfs", Ee = "https://data.geopf.fr/wfs", De = Te, Oe = [{
+}], ot = at.map((e) => e.id), st = "https://data.geopf.fr/private/wfs", ct = "https://data.geopf.fr/wfs", lt = st, ut = [{
 	id: "DATA_GEOD",
 	typeName: "GEODESIE:data_geod",
 	title: "Données géodésiques (WFS)",
 	shortLabel: "Data géod",
-	wfsUrl: Ee,
+	wfsUrl: ct,
 	requiresApiKey: !1,
 	outputFormat: "application/json",
 	responseFormat: "geojson",
@@ -100,33 +100,33 @@ var fe = "geodesyGroup", b = "geodesyLayerId", pe = "https://data.geopf.fr/wms-v
 	typeName: "GEODESIE_GDP:gdp_point",
 	title: "Points GDP",
 	shortLabel: "GDP",
-	wfsUrl: Te,
+	wfsUrl: st,
 	requiresApiKey: !0,
 	outputFormat: "application/json",
 	responseFormat: "geojson",
 	version: "2.0.0",
 	bboxOrder: "latLon"
-}], ke = Oe.map((e) => e.id), C = "geodesyLayerKind";
-function Ae(e, t) {
+}], dt = ut.map((e) => e.id), C = "geodesyLayerKind";
+function ft(e, t) {
 	return !e.requiresApiKey || !!t?.trim();
 }
-function je(e, t) {
+function pt(e, t) {
 	return e.wfsUrl || t;
 }
 // src/style/geodesyWfsPictoStyle.ts
-var Me = "https://data.geopf.fr/annexes/geodesie/symbol";
-function Ne(e) {
+var mt = "https://data.geopf.fr/annexes/geodesie/symbol";
+function w(e) {
 	if (e == null) return;
 	let t = String(e).trim();
 	return t ? t.toUpperCase() : void 0;
 }
-function w(e, t) {
+function ht(e, t) {
 	let n = e[t];
 	if (n) return n;
 	let r = t.toLowerCase();
 	for (let [t, n] of Object.entries(e)) if (t.toLowerCase() === r) return n;
 }
-var T = new a({ image: new t({
+var gt = new a({ image: new t({
 	radius: 5,
 	fill: new n({ color: "rgba(38, 165, 129, 0.85)" }),
 	stroke: new i({
@@ -134,19 +134,17 @@ var T = new a({ image: new t({
 		width: 1.5
 	})
 }) });
-function Pe(e) {
-	return Ne(e);
-}
-function Fe(e, t) {
-	return w(e, t);
-}
-function Ie(t, n = {}) {
-	let i = n.fallbackStyle ?? T, o = n.pictoProperty ?? "picto", s = n.iconScale ?? 1, c = /* @__PURE__ */ new Map();
+function _t(t, n = {}) {
+	let i = n.fallbackStyle ?? gt, o = n.pictoProperty ?? "picto", s = n.iconScale ?? 1, c = /* @__PURE__ */ new Map();
 	return (n) => {
 		if (!(n instanceof e)) return i;
-		let l = Pe(n.get(o));
+		let l = function(e) {
+			return w(e);
+		}(n.get(o));
 		if (!l) return i;
-		let u = Fe(t, l);
+		let u = function(e, t) {
+			return ht(e, t);
+		}(t, l);
 		if (!u) return i;
 		let d = c.get(l);
 		if (d) return d;
@@ -158,25 +156,25 @@ function Ie(t, n = {}) {
 		return c.set(l, f), f;
 	};
 }
-function Le(e, t) {
-	return t === void 0 ? e && Object.keys(e).length > 0 ? Ie(e) : T : t;
+function en(e, t) {
+	return t === void 0 ? e && Object.keys(e).length > 0 ? _t(e) : gt : t;
 }
-function Re(e) {
+function tn(e) {
 	return typeof e == "function" ? e : () => e;
 }
-function ze(e) {
+function nn(e) {
 	let t = /* @__PURE__ */ new Map();
 	for (let n of e.wfsLayerIds) {
 		let r = e.wfsPictoUrlMaps[n];
-		t.set(n, Re(Le(r)));
+		t.set(n, tn(en(r)));
 	}
 	return (e, n) => {
 		let r = e.get(b), i = r ? t.get(r) : void 0;
-		return i ? i(e, n) : T;
+		return i ? i(e, n) : gt;
 	};
 }
-function Be(e) {
-	let t = ze(e);
+function rn(e) {
+	let t = nn(e);
 	return (e, n) => {
 		if (e.get("selectclusterlink")) return [];
 		let r = e.get("features")?.[0] ?? e;
@@ -184,51 +182,51 @@ function Be(e) {
 	};
 }
 // src/constants/geodesyPictoUrls.ts
-var E = (e) => `${Me}/${e}`;
-function Ve(e) {
+var T = (e) => `${mt}/${e}`;
+function an(e) {
 	let t = {};
 	for (let n of Object.values(e)) n && Object.assign(t, n);
 	return t;
 }
-function He(e, t = {}) {
-	let n = Ne(e);
+function on(e, t = {}) {
+	let n = w(e);
 	if (!n) return;
-	let r = t.pictoUrlMaps ?? D;
+	let r = t.pictoUrlMaps ?? E;
 	if (t.layerId) {
 		let e = r[t.layerId];
 		if (e) {
-			let t = w(e, n);
+			let t = ht(e, n);
 			if (t) return t;
 		}
 	}
-	return w(Ve(r), n);
+	return ht(an(r), n);
 }
-var Ue = {
-	PT_RN_GOOD: E("rn_bon_15.gif"),
-	PT_RN_BAD: E("rn_bad_15.gif"),
-	PT_RN_DEL: E("rn_del_15.gif"),
-	PT_RN_TRIPLET_GOOD: E("rn_triplet_15.gif"),
-	PT_RN_TRIPLET_BAD: E("rn_triplet_15.gif"),
-	PT_RN_TRIPLET_DEL: E("rn_triplet_15.gif"),
-	PT_RDF_GOOD: E("rdf_bon_15.gif"),
-	PT_RDF_BAD: E("rdf_bad_15.gif"),
-	PT_RDF_DEL: E("rdf_del_15.gif"),
-	PT_RBF_GOOD: E("rbf_bon_15.gif"),
-	PT_RBF_BAD: E("rbf_bad_15.gif"),
-	PT_RBF_DEL: E("rbf_del_15.gif"),
-	PT_RN_CANEX_GOOD: E("rn_canex_bon_15.gif"),
-	PT_RN_CANEX_BAD: E("rn_canex_bad_15.gif"),
-	PT_RN_CANEX_DEL: E("rn_canex_del_15.gif"),
-	PT_RDF_CANEX_GOOD: E("rdf_canex_bon_15.gif"),
-	PT_RDF_CANEX_BAD: E("rdf_canex_bad_15.gif"),
-	PT_RDF_CANEX_DEL: E("rdf_canex_del_15.gif"),
-	PT_RN_CANEX_TRIPLET_GOOD: E("rn_canex_bon_15.gif"),
-	PT_RN_CANEX_TRIPLET_BAD: E("rn_canex_bad_15.gif"),
-	PT_RN_CANEX_TRIPLET_DEL: E("rn_canex_del_15.gif")
+var sn = {
+	PT_RN_GOOD: T("rn_bon_15.gif"),
+	PT_RN_BAD: T("rn_bad_15.gif"),
+	PT_RN_DEL: T("rn_del_15.gif"),
+	PT_RN_TRIPLET_GOOD: T("rn_triplet_15.gif"),
+	PT_RN_TRIPLET_BAD: T("rn_triplet_15.gif"),
+	PT_RN_TRIPLET_DEL: T("rn_triplet_15.gif"),
+	PT_RDF_GOOD: T("rdf_bon_15.gif"),
+	PT_RDF_BAD: T("rdf_bad_15.gif"),
+	PT_RDF_DEL: T("rdf_del_15.gif"),
+	PT_RBF_GOOD: T("rbf_bon_15.gif"),
+	PT_RBF_BAD: T("rbf_bad_15.gif"),
+	PT_RBF_DEL: T("rbf_del_15.gif"),
+	PT_RN_CANEX_GOOD: T("rn_canex_bon_15.gif"),
+	PT_RN_CANEX_BAD: T("rn_canex_bad_15.gif"),
+	PT_RN_CANEX_DEL: T("rn_canex_del_15.gif"),
+	PT_RDF_CANEX_GOOD: T("rdf_canex_bon_15.gif"),
+	PT_RDF_CANEX_BAD: T("rdf_canex_bad_15.gif"),
+	PT_RDF_CANEX_DEL: T("rdf_canex_del_15.gif"),
+	PT_RN_CANEX_TRIPLET_GOOD: T("rn_canex_bon_15.gif"),
+	PT_RN_CANEX_TRIPLET_BAD: T("rn_canex_bad_15.gif"),
+	PT_RN_CANEX_TRIPLET_DEL: T("rn_canex_del_15.gif")
+}, E = {
+	DATA_GEOD: sn,
+	GDP: sn
 }, D = {
-	DATA_GEOD: Ue,
-	GDP: Ue
-}, O = {
 	enabled: !0,
 	distance: 40,
 	minDistance: 0,
@@ -238,21 +236,21 @@ var Ue = {
 	pointRadius: 12,
 	maxResolution: 80
 };
-function We(e) {
-	let t = e?.animationDuration ?? O.animationDuration, n = e?.explosionAnimationDuration ?? O.explosionAnimationDuration;
+function cn(e) {
+	let t = e?.animationDuration ?? D.animationDuration, n = e?.explosionAnimationDuration ?? D.explosionAnimationDuration;
 	return {
-		enabled: e?.enabled ?? O.enabled,
-		distance: e?.distance ?? O.distance,
-		minDistance: e?.minDistance ?? O.minDistance,
+		enabled: e?.enabled ?? D.enabled,
+		distance: e?.distance ?? D.distance,
+		minDistance: e?.minDistance ?? D.minDistance,
 		animationDuration: t,
-		animateExplosion: e?.animateExplosion ?? O.animateExplosion,
+		animateExplosion: e?.animateExplosion ?? D.animateExplosion,
 		explosionAnimationDuration: n,
-		pointRadius: e?.pointRadius ?? O.pointRadius,
-		maxResolution: e?.maxResolution ?? O.maxResolution
+		pointRadius: e?.pointRadius ?? D.pointRadius,
+		maxResolution: e?.maxResolution ?? D.maxResolution
 	};
 }
 // src/cache/lruMemoryCache.ts
-var Ge = class {
+var ln = class {
 	maxEntries;
 	onEvict;
 	store = /* @__PURE__ */ new Map();
@@ -291,29 +289,29 @@ var Ge = class {
 	}
 };
 // src/cache/geodesyImageCache.ts
-function Ke(e) {
+function O(e) {
 	return e.trim();
 }
-function qe(e) {
+function un(e) {
 	URL.revokeObjectURL(e.objectUrl);
 }
-var k = new Ge(64, (e) => {
-	qe(e);
+var k = new ln(64, (e) => {
+	un(e);
 }), A = /* @__PURE__ */ new Map();
 function j(e) {
-	let t = Ke(e);
+	let t = O(e);
 	return k.get(t)?.objectUrl ?? t;
 }
-function Je(e) {
-	return F(e).filter(([e, t]) => P(e, t)).map(([, e]) => Ke(e));
+function dn(e) {
+	return R(e).filter(([e, t]) => I(e, t)).map(([, e]) => O(e));
 }
-function Ye(e) {
+function fn(e) {
 	let t = /* @__PURE__ */ new Set();
-	for (let n of e) for (let e of Je(n.feature.getProperties())) t.add(e);
+	for (let n of e) for (let e of dn(n.feature.getProperties())) t.add(e);
 	return Array.from(t);
 }
-async function Xe(e) {
-	let t = Ke(e), n = k.get(t);
+async function pn(e) {
+	let t = O(e), n = k.get(t);
 	if (n) return n.objectUrl;
 	let r = await fetch(t);
 	if (!r.ok) return t;
@@ -323,35 +321,35 @@ async function Xe(e) {
 		sizeBytes: i.size
 	}), a;
 }
-async function Ze(e) {
-	let t = Ke(e), n = k.get(t);
+async function mn(e) {
+	let t = O(e), n = k.get(t);
 	if (n) return n.objectUrl;
 	let r = A.get(t);
 	if (r) return r;
-	let i = Xe(t).finally(() => {
+	let i = pn(t).finally(() => {
 		A.delete(t);
 	});
 	return A.set(t, i), i;
 }
 async function M(e) {
-	await Promise.all(e.map((e) => Ze(e)));
+	await Promise.all(e.map((e) => mn(e)));
 }
-async function Qe(e) {
-	await M(Ye(e));
+async function hn(e) {
+	await M(fn(e));
 }
-async function $e(e) {
+async function gn(e) {
 	let t = new DOMParser().parseFromString(e, "text/html"), n = t.querySelectorAll("img[src]");
 	return n.length === 0 ? e : (await M(Array.from(n).map((e) => e.getAttribute("src")).filter((e) => !!e?.trim())), n.forEach((e) => {
 		let t = e.getAttribute("src");
 		t && e.setAttribute("src", j(t));
 	}), t.querySelector("table.featureInfo")?.outerHTML ?? t.body.innerHTML);
 }
-function et() {
+function _n() {
 	k.forEach((e) => {
-		qe(e);
+		un(e);
 	}), k.clear(), A.clear();
 }
-function tt() {
+function er() {
 	let e = 0;
 	return k.forEach((t) => {
 		e += t.sizeBytes;
@@ -361,7 +359,7 @@ function tt() {
 	};
 }
 // src/constants/geodesyAttributeLabels.ts
-var nt = {
+var N = {
 	id: "Identifiant",
 	domaine: "Domaine",
 	picto: "Pictogramme",
@@ -488,54 +486,52 @@ var nt = {
 	groupe_typecode: "Code réseau",
 	groupe_typeinfo: "Info type réseau",
 	groupe_lieudit: "Lieu-dit du groupe"
-}, rt = Object.keys(nt);
-function it(e) {
-	return nt[e.toLowerCase()] || e.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim();
+}, tr = Object.keys(N);
+function nr(e) {
+	return N[e.toLowerCase()] || e.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").trim();
 }
 // src/interaction/geodesyFeatureAttributes.ts
-var at = [
+var rr = [
 	"geometry",
 	"boundedBy",
 	"coordinate"
-], ot = new Set(at.map((e) => e.toLowerCase()));
-function st(e) {
-	return e.startsWith("_") || ot.has(e.toLowerCase());
+], ir = new Set(rr.map((e) => e.toLowerCase()));
+function ar(e) {
+	return e.startsWith("_") || ir.has(e.toLowerCase());
 }
-function ct(e) {
-	return it(e);
+function or(e) {
+	return nr(e);
 }
-function lt(e) {
-	let t = e.toLowerCase();
-	return t.includes("url") || t === "lien" || t === "link";
-}
-function ut(e) {
-	return /^https?:\/\//i.test(e.trim());
-}
-function N(e) {
+function P(e) {
 	return e == null || typeof e == "object" || String(e).trim() === "";
 }
-function dt(e, t) {
-	if (N(t)) return !1;
+function F(e, t) {
+	if (P(t)) return !1;
 	let n = String(t).trim();
-	return lt(e) || ut(n);
+	return function(e) {
+		let t = e.toLowerCase();
+		return t.includes("url") || t === "lien" || t === "link";
+	}(e) || function(e) {
+		return /^https?:\/\//i.test(e.trim());
+	}(n);
 }
-function ft(e) {
+function sr(e) {
 	return e.toLowerCase() === "picto";
 }
-function P(e, t) {
-	if (!dt(e, t)) return !1;
+function I(e, t) {
+	if (!F(e, t)) return !1;
 	let n = e.toLowerCase();
 	return n === "url_pdf" ? !1 : /^img\d*_url$/.test(n) || /^groupe_img\d*_url$/.test(n) || /^groupe_croquis\d*_url$/.test(n);
 }
-function pt(e) {
+function L(e) {
 	return e.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
-function mt(e) {
-	let t = pt(String(e).trim());
+function cr(e) {
+	let t = L(String(e).trim());
 	return `<a href="${t}" target="_blank" rel="noopener noreferrer">${t}</a>`;
 }
-function ht(e, t = "Image") {
-	let n = String(e).trim(), r = j(n), i = pt(n), a = pt(r), o = pt(t);
+function lr(e, t = "Image") {
+	let n = String(e).trim(), r = j(n), i = L(n), a = L(r), o = L(t);
 	return `<div class="geodesy-attribute-image">
   <a class="geodesy-attribute-image__link" href="${i}" target="_blank" rel="noopener noreferrer" title="Ouvrir ${o}">
     <img class="geodesy-attribute-image__thumb" src="${a}" alt="${o}" loading="lazy" />
@@ -543,15 +539,15 @@ function ht(e, t = "Image") {
   </a>
 </div>`;
 }
-function F(e, t = I) {
+function R(e, t = B) {
 	return Object.keys(e).flatMap((n) => {
-		if (yt(n, t)) return [];
+		if (fr(n, t)) return [];
 		let r = e[n];
-		return N(r) ? [] : [[n, String(r).trim()]];
+		return P(r) ? [] : [[n, String(r).trim()]];
 	});
 }
 // src/catalog/geodesyAttributeCatalog.ts
-var gt = [
+var ur = [
 	"nom",
 	"NOM",
 	"libelle",
@@ -564,42 +560,42 @@ var gt = [
 	"CODE",
 	"_caption"
 ];
-function _t(e) {
+function dr(e) {
 	let t = /* @__PURE__ */ new Set();
 	return e.filter((e) => {
 		let n = e.toLowerCase();
 		return !t.has(n) && (t.add(n), !0);
 	});
 }
-function vt(e = {}) {
+function z(e = {}) {
 	return {
-		attributeKeys: _t(e.attributeKeys ?? rt),
-		excludedKeys: _t([...at, ...e.excludedKeys ?? []]),
-		titleKeys: _t(e.titleKeys ?? gt),
+		attributeKeys: dr(e.attributeKeys ?? tr),
+		excludedKeys: dr([...rr, ...e.excludedKeys ?? []]),
+		titleKeys: dr(e.titleKeys ?? ur),
 		labels: {
-			...nt,
+			...N,
 			...e.labels ?? {}
 		}
 	};
 }
-var I = vt();
-function L(e, t = I) {
+var B = z();
+function V(e, t = B) {
 	let n = e.toLowerCase();
-	return t.labels[n] || it(e);
+	return t.labels[n] || nr(e);
 }
-function yt(e, t = I) {
-	if (st(e)) return !0;
+function fr(e, t = B) {
+	if (ar(e)) return !0;
 	let n = e.toLowerCase();
 	return t.excludedKeys.some((e) => e.toLowerCase() === n);
 }
-function R(e, t = I, n = "Point géodésique") {
+function H(e, t = B, n = "Point géodésique") {
 	for (let n of t.titleKeys) {
 		let t = e[n];
 		if (t != null && String(t).trim() !== "") return String(t);
 	}
 	return n;
 }
-function z(e, t = I) {
+function U(e, t = B) {
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) {
 		let [e, r] = t;
@@ -611,33 +607,33 @@ function z(e, t = I) {
 	});
 }
 // src/catalog/geodesyCatalog.ts
-var bt = "geodesyCatalog";
-function xt(e) {
+var pr = "geodesyCatalog";
+function mr(e) {
 	return Array.from(new Set(e));
 }
-function St(e, t) {
+function hr(e, t) {
 	let n = new Map(e.map((e) => [e.id, e]));
 	return t.flatMap((e) => {
 		let t = n.get(e);
 		return t ? [t] : [];
 	});
 }
-function Ct(e) {
+function gr(e) {
 	if (e.layers?.length) return e.layers;
 	let t = x;
-	return e.layerIds?.length ? St(t, xt(e.layerIds)) : t;
+	return e.layerIds?.length ? hr(t, mr(e.layerIds)) : t;
 }
-function wt(e) {
+function _r(e) {
 	return Array.from(new Set(e));
 }
-function Tt(e, t) {
+function ei(e, t) {
 	let n = new Map(e.map((e) => [e.id, e]));
 	return t.flatMap((e) => {
 		let t = n.get(e);
 		return t ? [t] : [];
 	});
 }
-function Et(e, t) {
+function ti(e, t) {
 	if (e && t.includes(e)) return e;
 	if (t.includes("DATA_GEOD")) return "DATA_GEOD";
 	if (t.includes("GDP")) return "GDP";
@@ -645,35 +641,32 @@ function Et(e, t) {
 	if (!n) throw Error("[gdp-tools] wfsDomainLayers require at least one active WFS layer in the catalog.");
 	return n;
 }
-function Dt(e) {
+function ni(e) {
 	return Array.from(new Set(e));
 }
-function Ot(e, t) {
+function ri(e, t) {
 	let n = new Map(e.map((e) => [e.id, e]));
 	return t.flatMap((e) => {
 		let t = n.get(e);
 		return t ? [t] : [];
 	});
 }
-function kt(e) {
-	return e.annexLayers?.length ? e.annexLayers : e.annexLayerIds?.length ? Ot(Ce, Dt(e.annexLayerIds)) : [];
-}
-function At(e) {
+function ii(e) {
 	let t = [];
 	if (e.wfsLayers?.length) t = [...e.wfsLayers];
-	else if (e.wfsLayerIds?.length) t = Tt(Oe, wt(e.wfsLayerIds));
+	else if (e.wfsLayerIds?.length) t = ei(ut, _r(e.wfsLayerIds));
 	else return [];
-	return t.filter((t) => Ae(t, e.wfsApiKey));
+	return t.filter((t) => ft(t, e.wfsApiKey));
 }
-function jt(e = {}) {
-	let t = Ct(e), n = t.map((e) => e.id), r = e.dataLayerId ?? "TOUT";
+function ai(e = {}) {
+	let t = gr(e), n = t.map((e) => e.id), r = e.dataLayerId ?? "TOUT";
 	if (!n.includes(r)) throw Error(`[gdp-tools] dataLayerId "${r}" must be included in the catalog layers.`);
-	let i = n.filter((e) => e !== r), a = xt(e.networkLayerIds ?? i).filter((e) => n.includes(e)), o = n.filter((e) => e !== r), s = xt(e.uiLayerIds ?? o).filter((e) => n.includes(e)), c = St(t, s), l = e.attributes ?? vt({
+	let i = n.filter((e) => e !== r), a = mr(e.networkLayerIds ?? i).filter((e) => n.includes(e)), o = n.filter((e) => e !== r), s = mr(e.uiLayerIds ?? o).filter((e) => n.includes(e)), c = hr(t, s), l = e.attributes ?? z({
 		attributeKeys: e.attributeKeys,
 		excludedKeys: e.excludedKeys,
 		titleKeys: e.titleKeys,
 		labels: e.labels
-	}), u = At(e), d = u.map((e) => e.id), f = wt(e.wfsUiLayerIds ?? d).filter((e) => d.includes(e)), ee = Tt(u, f), p = e.wfsDomainLayers ?? [], m = p.map((e) => e.id), te = e.wfsAttributeFilters ?? [], h = p.length > 0 ? Et(e.wfsDomainSourceLayerId, d) : void 0, g = p.length > 0 ? [...m] : [...f], _ = kt(e), v = _.map((e) => e.id), y = Dt(e.annexUiLayerIds ?? v).filter((e) => v.includes(e)), ne = Ot(_, y);
+	}), u = ii(e), d = u.map((e) => e.id), f = _r(e.wfsUiLayerIds ?? d).filter((e) => d.includes(e)), ee = ei(u, f), p = e.wfsDomainLayers ?? [], m = p.map((e) => e.id), te = e.wfsAttributeFilters ?? [], h = p.length > 0 ? ti(e.wfsDomainSourceLayerId, d) : void 0, g = p.length > 0 ? [...m] : [...f], _ = e.annexLayers?.length ? e.annexLayers : e.annexLayerIds?.length ? ri(at, ni(e.annexLayerIds)) : [], v = _.map((e) => e.id), y = ni(e.annexUiLayerIds ?? v).filter((e) => v.includes(e)), ne = ri(_, y);
 	return {
 		layers: t,
 		layerIds: n,
@@ -698,25 +691,25 @@ function jt(e = {}) {
 		wfsBboxPaddingRatio: e.wfsBboxPaddingRatio ?? .05,
 		wfsUseCacheBuster: e.wfsUseCacheBuster ?? !0,
 		wfsPictoUrlMaps: {
-			...D,
+			...E,
 			...e.wfsPictoUrlMaps ?? {}
 		},
-		wfsCluster: We(e.wfsCluster),
+		wfsCluster: cn(e.wfsCluster),
 		annexLayers: _,
 		annexLayerIds: v,
 		annexUiLayers: ne,
 		annexUiLayerIds: y
 	};
 }
-var B = jt();
-function Mt(e, t) {
+var W = ai();
+function oi(e, t) {
 	return e.layers.find((e) => e.id === t);
 }
-function Nt(e, t) {
+function si(e, t) {
 	let n = e.layerIds.indexOf(t);
 	return n >= 0 ? n : e.layerIds.length;
 }
-function Pt(e) {
+function ci(e) {
 	if (e.wfsDomainLayerIds.length > 0) {
 		let t = e.wfsDomainSourceLayerId ? [e.wfsDomainSourceLayerId] : [];
 		return [
@@ -733,7 +726,7 @@ function Pt(e) {
 	];
 }
 // src/constants/wfsDomainLayers.ts
-var Ft = "domaine", It = "geodesyWfsDomainSourceLayerId", V = "geodesyWfsDataLayer", Lt = [{
+var li = "domaine", ui = "geodesyWfsDomainSourceLayerId", G = "geodesyWfsDataLayer", di = [{
 	id: "DOMAIN_GEODESIE",
 	title: "Géodésie",
 	shortLabel: "Géod",
@@ -752,86 +745,86 @@ var Ft = "domaine", It = "geodesyWfsDomainSourceLayerId", V = "geodesyWfsDataLay
 		"nive"
 	]
 }];
-function Rt(e) {
+function fi(e) {
 	if (e != null) return String(e).trim().toLowerCase() || void 0;
 }
-function zt(e) {
-	return Rt(e.get("domaine") ?? e.get("DOMAINE"));
+function pi(e) {
+	return fi(e.get("domaine") ?? e.get("DOMAINE"));
 }
-function H(e, t) {
+function K(e, t) {
 	if (!t.length) return !0;
 	let n = new Set(t.map((e) => e.toLowerCase())), r = e.get("features");
 	if (r?.length) return r.some((e) => {
-		let t = zt(e);
+		let t = pi(e);
 		return t !== void 0 && n.has(t);
 	});
-	let i = zt(e);
+	let i = pi(e);
 	return i !== void 0 && n.has(i);
 }
 // src/constants/geodesyNetworkFilterCategories.ts
-var Bt = [
+var mi = [
 	"RBF",
 	"RDF",
 	"TRIPLET",
 	"NON_TRIPLET"
-], Vt = ["PT_RN_TRIPLET", "PT_RN_CANEX_TRIPLET"];
-function Ht(e, t) {
+], hi = ["PT_RN_TRIPLET", "PT_RN_CANEX_TRIPLET"];
+function gi(e, t) {
 	if (t in e) return e[t];
 	let n = t.toLowerCase(), r = Object.keys(e).find((e) => e.toLowerCase() === n);
 	return r ? e[r] : void 0;
 }
-function Ut(e) {
-	return Ne(Ht(e, "picto") ?? Ht(e, "PICTO"));
+function _i(e) {
+	return w(gi(e, "picto") ?? gi(e, "PICTO"));
 }
-function Wt(e) {
-	return Vt.some((t) => e.startsWith(t));
+function ea(e) {
+	return hi.some((t) => e.startsWith(t));
 }
-function Gt(e) {
-	let t = Ut(e);
-	return t !== void 0 && Wt(t);
+function ta(e) {
+	let t = _i(e);
+	return t !== void 0 && ea(t);
 }
-function Kt(e) {
-	let t = Ut(e);
+function na(e) {
+	let t = _i(e);
 	if (!t) return [];
 	let n = [];
-	return t.startsWith("PT_RBF") && n.push("RBF"), t.startsWith("PT_RDF") && n.push("RDF"), Wt(t) ? n.push("TRIPLET") : t.startsWith("PT_RN") && n.push("NON_TRIPLET"), n;
+	return t.startsWith("PT_RBF") && n.push("RBF"), t.startsWith("PT_RDF") && n.push("RDF"), ea(t) ? n.push("TRIPLET") : t.startsWith("PT_RN") && n.push("NON_TRIPLET"), n;
 }
 // src/wfs/geodesyWfsFeatureId.ts
-var qt = [
+var ra = [
 	"id",
 	"ID",
 	"no",
 	"NO"
 ];
-function Jt(e) {
-	for (let t of qt) {
+function ia(e) {
+	for (let t of ra) {
 		let n = e[t];
 		if (n == null) continue;
 		let r = String(n).trim();
 		if (r) return r;
 	}
 }
-function Yt(e, t) {
+function aa(e, t) {
 	return `${e}:${t}`;
 }
-function Xt(e, t) {
+function oa(e, t) {
 	let n = e.getGeometry();
 	if (!(n instanceof o)) return;
 	let [r, i] = n.getCoordinates();
-	return Yt(t, `${r.toFixed(3)}:${i.toFixed(3)}`);
+	return aa(t, `${r.toFixed(3)}:${i.toFixed(3)}`);
 }
-function Zt(e, t) {
+function sa(e, t) {
 	let n = `${t}:`, r = e.getId();
 	if (r !== void 0 && String(r).startsWith(n)) return;
-	let i = Jt(e.getProperties()) ?? (r === void 0 ? void 0 : String(r).trim()) ?? Xt(e, t);
-	i && e.setId(i.startsWith(n) ? i : Yt(t, i));
+	let i = ia(e.getProperties()) ?? (r === void 0 ? void 0 : String(r).trim()) ?? oa(e, t);
+	i && e.setId(i.startsWith(n) ? i : aa(t, i));
 }
 // src/constants/wfsAttributeFilters.ts
-var U = "geodesyWfsAttributeFilterValues";
-function Qt(e = {}) {
+var ca = "geodesyWfsAttributeFilterValues";
+function la(e = {}) {
 	return { values: { ...e } };
 }
-var $t = [
+var ua = [
 	{
 		id: "HAS_PHOTO",
 		type: "boolean",
@@ -911,32 +904,30 @@ var $t = [
 		falseLabel: "Non"
 	}
 ];
-function en(e, t) {
-	return e.get(t) ?? e.get(t.toUpperCase());
-}
-function tn(e, t) {
-	return e[t] ?? e[t.toUpperCase()];
-}
-function nn(e, t) {
+function da(e, t) {
 	let n = /* @__PURE__ */ new Set();
 	for (let r of e) r.wfsLayerId && (t && r.wfsLayerId === t || n.add(r.wfsLayerId));
 	return [...n];
 }
-function W(e, t, n = {}) {
+function fa(e, t, n = {}) {
 	let { domainSourceLayerId: r, auxiliaryPropertiesByLayerId: i } = n;
 	if (t.wfsLayerId && r && t.wfsLayerId !== r) {
-		let n = Jt(e.getProperties());
+		let n = ia(e.getProperties());
 		if (!n) return;
 		let r = i?.get(t.wfsLayerId)?.get(n);
-		return r ? tn(r, t.property) : void 0;
+		return r ? function(e, t) {
+			return e[t] ?? e[t.toUpperCase()];
+		}(r, t.property) : void 0;
 	}
-	return en(e, t.property);
+	return function(e, t) {
+		return e.get(t) ?? e.get(t.toUpperCase());
+	}(e, t.property);
 }
-function rn(e) {
+function pa(e) {
 	return e == null ? "" : String(e).trim();
 }
-function an(e) {
-	let t = rn(e);
+function ma(e) {
+	let t = pa(e);
 	if (!t) return null;
 	let n = Date.parse(t);
 	if (!Number.isNaN(n)) return n;
@@ -947,16 +938,16 @@ function an(e) {
 	}
 	return null;
 }
-function on(e, t, n, r) {
-	let i = !N(W(e, t, r));
+function ha(e, t, n, r) {
+	let i = !P(fa(e, t, r));
 	return n ? i : !i;
 }
-function sn(e, t, n, r) {
-	let i = an(W(e, t, r)), a = an(n);
+function ga(e, t, n, r) {
+	let i = ma(fa(e, t, r)), a = ma(n);
 	return i === null || a === null ? !1 : t.operator === "before" ? i < a : i > a;
 }
-function cn(e, t, n, r) {
-	let i = rn(W(e, t, r)).toLowerCase(), a = n.trim().toLowerCase();
+function _a(e, t, n, r) {
+	let i = pa(fa(e, t, r)).toLowerCase(), a = n.trim().toLowerCase();
 	if (!a) return !0;
 	switch (t.operator ?? "equals") {
 		case "contains": return i.includes(a);
@@ -964,68 +955,67 @@ function cn(e, t, n, r) {
 		default: return i === a;
 	}
 }
-function ln(e, t, n, r) {
-	let i = rn(W(e, t, r)).toLowerCase(), a = t.options.find((e) => e.value === n);
+function eo(e, t, n, r) {
+	let i = pa(fa(e, t, r)).toLowerCase(), a = t.options.find((e) => e.value === n);
 	return a ? a.matchOthers ? !t.options.filter((e) => !e.matchOthers).map((e) => e.value.toLowerCase()).includes(i) : i === a.value.toLowerCase() : !0;
 }
-function G(e) {
+function to(e) {
 	return new Set(e.split(",").map((e) => e.trim()).filter(Boolean));
 }
-function un(e, t) {
-	return t == null ? new Set(e.options.map((e) => e.value)) : typeof t == "string" && t.trim() === "" ? /* @__PURE__ */ new Set() : typeof t == "string" ? G(t) : new Set(e.options.map((e) => e.value));
+function no(e, t) {
+	return t == null ? new Set(e.options.map((e) => e.value)) : typeof t == "string" && t.trim() === "" ? /* @__PURE__ */ new Set() : typeof t == "string" ? to(t) : new Set(e.options.map((e) => e.value));
 }
-function dn(e, t, n, r) {
-	let i = G(n);
-	return i.size === 0 ? !1 : i.size >= t.options.length || Kt(e.getProperties()).some((e) => i.has(e));
+function ro(e, t, n, r) {
+	let i = to(n);
+	return i.size === 0 ? !1 : i.size >= t.options.length || na(e.getProperties()).some((e) => i.has(e));
 }
-function K(e, t) {
-	return t == null ? !1 : e.type === "multiChoice" ? typeof t == "string" && G(t).size < e.options.length : typeof t == "boolean" || t.trim() !== "";
+function io(e, t) {
+	return t == null ? !1 : e.type === "multiChoice" ? typeof t == "string" && to(t).size < e.options.length : typeof t == "boolean" || t.trim() !== "";
 }
-function fn(e, t, n, r) {
+function ao(e, t, n, r) {
 	switch (t.type) {
-		case "boolean": return on(e, t, n, r);
-		case "date": return sn(e, t, String(n), r);
-		case "text": return cn(e, t, String(n), r);
-		case "choice": return ln(e, t, String(n), r);
-		case "multiChoice": return dn(e, t, String(n), r);
+		case "boolean": return ha(e, t, n, r);
+		case "date": return ga(e, t, String(n), r);
+		case "text": return _a(e, t, String(n), r);
+		case "choice": return eo(e, t, String(n), r);
+		case "multiChoice": return ro(e, t, String(n), r);
 		default: return !0;
 	}
 }
-function pn(e, t, n, r) {
+function oo(e, t, n, r) {
 	for (let i of t) {
 		let t = n[i.id];
-		if (K(i, t) && !fn(e, i, t, r)) return !1;
+		if (io(i, t) && !ao(e, i, t, r)) return !1;
 	}
 	return !0;
 }
-function mn(e, t, n, r = {}) {
-	if (!t.length || !t.some((e) => K(e, n[e.id]))) return !0;
+function so(e, t, n, r = {}) {
+	if (!t.length || !t.some((e) => io(e, n[e.id]))) return !0;
 	let i = e.get("features");
-	return i?.length ? i.some((e) => pn(e, t, n, r)) : pn(e, t, n, r);
+	return i?.length ? i.some((e) => oo(e, t, n, r)) : oo(e, t, n, r);
 }
-function hn(e, t) {
-	return !K(e, t) || typeof t != "string" ? 0 : G(t).size;
-}
-function gn(e, t) {
+function co(e, t) {
 	return e.reduce((e, n) => {
 		let r = t[n.id];
-		return n.type === "multiChoice" ? e + hn(n, r) : e + +!!K(n, r);
+		return n.type === "multiChoice" ? e + function(e, t) {
+			return !io(e, t) || typeof t != "string" ? 0 : to(t).size;
+		}(n, r) : e + +!!io(n, r);
 	}, 0);
 }
-function _n(e = []) {
+function lo(e = []) {
 	return Object.fromEntries(e.map((e) => [e.id, null]));
 }
 // src/catalog/getGeodesyCatalogFromMap.ts
 function q(e) {
 	let t = e.getLayers().getArray().find((e) => e instanceof s && e.get("name") === "geodesyGroup");
-	return t instanceof s ? t.get("geodesyCatalog") ?? B : B;
+	return t instanceof s ? t.get("geodesyCatalog") ?? W : W;
 }
 // src/interaction/geodesySelectCluster.ts
-function vn(e, t, n) {
+function uo(e, t, n) {
 	let r = e(t, n);
 	return r ? Array.isArray(r) ? r : typeof r == "function" ? [] : [r] : [];
 }
-var yn = class extends d {
+var fo = class extends d {
 	explosionDurationMs;
 	constructor(e = {}) {
 		let t = e.explosionAnimationDuration ?? e.animationDuration ?? 500;
@@ -1051,7 +1041,7 @@ var yn = class extends d {
 				if (!i.get("features")) continue;
 				let r = i.getGeometry();
 				if (!(r instanceof o)) continue;
-				let c = r.getCoordinates(), l = new e(new o([n[0] + s * (c[0] - n[0]), n[1] + s * (c[1] - n[1])])), u = vn(d, i, te);
+				let c = r.getCoordinates(), l = new e(new o([n[0] + s * (c[0] - n[0]), n[1] + s * (c[1] - n[1])])), u = uo(d, i, te);
 				for (let e of u) a.drawFeature(l, ee(t, e));
 			}
 			s >= 1 ? (i.listenerKey_ && u(i.listenerKey_), i.overlayLayer_.getSource()?.addFeatures(r), i.overlayLayer_.changed()) : t.frameState.animate = !0;
@@ -1066,7 +1056,7 @@ function J(e, t) {
 	let n = e.get(b);
 	return n !== void 0 && t.has(n);
 }
-function bn(e) {
+function po(e) {
 	let t = /* @__PURE__ */ new Set(), n = [];
 	for (let r of e) {
 		let e = r.getId() === void 0 ? m(r) : String(r.getId());
@@ -1074,91 +1064,91 @@ function bn(e) {
 	}
 	return n;
 }
-function xn(e) {
+function mo(e) {
 	let t = e.get("features");
-	return t?.length ? bn(t) : [e];
+	return t?.length ? po(t) : [e];
 }
-function Sn(e) {
+function ho(e) {
 	let t = e.get("features");
-	return t?.length ? bn(t).length : 1;
+	return t?.length ? po(t).length : 1;
 }
-function Cn(e) {
-	return Sn(e) > 1;
+function go(e) {
+	return ho(e) > 1;
 }
-function wn(e) {
+function _o(e) {
 	return e.get("selectclusterfeature") === !0;
 }
 // src/interaction/geodesyWfsClusterSelect.ts
-var Tn = /* @__PURE__ */ new WeakMap();
-function En(e) {
-	return Tn.get(e) ?? null;
+var es = /* @__PURE__ */ new WeakMap();
+function ts(e) {
+	return es.get(e) ?? null;
 }
-function Dn(e) {
-	En(e)?.clear();
+function ns(e) {
+	ts(e)?.clear();
 }
-function On(e, t) {
+function rs(e, t) {
 	if (!t.wfsCluster.enabled) return () => {};
-	let n = new Set(t.wfsUiLayerIds), r = new yn({
+	let n = new Set(t.wfsUiLayerIds), r = new fo({
 		layers: (e) => J(e, n),
-		featureStyle: Be(t),
+		featureStyle: rn(t),
 		animate: t.wfsCluster.animateExplosion,
 		explosionAnimationDuration: t.wfsCluster.explosionAnimationDuration,
 		pointRadius: t.wfsCluster.pointRadius,
 		autoClose: !0,
 		selectCluster: !1
 	});
-	return e.addInteraction(r), Tn.set(e, r), () => {
-		r.clear(), e.removeInteraction(r), Tn.delete(e);
+	return e.addInteraction(r), es.set(e, r), () => {
+		r.clear(), e.removeInteraction(r), es.delete(e);
 	};
 }
 // src/partner/partnerLogo.ts
-var kn = "https://data.geopf.fr/annexes/geodesie/gdp/logos";
-function An(e) {
-	return !e || e.trim() === "" ? null : `${kn}/logo_${e.trim()}.jpg`;
+var is = "https://data.geopf.fr/annexes/geodesie/gdp/logos";
+function as(e) {
+	return !e || e.trim() === "" ? null : `${is}/logo_${e.trim()}.jpg`;
 }
-function jn(e) {
+function os(e) {
 	return j(e);
 }
-async function Mn(e) {
-	return Ze(e);
+async function ss(e) {
+	return mn(e);
 }
-async function Nn(e) {
-	await Promise.all(e.map((e) => Mn(e)));
+async function cs(e) {
+	await Promise.all(e.map((e) => ss(e)));
 }
-async function Pn(e) {
-	let t = An(e);
-	return t ? Mn(t) : null;
+async function ls(e) {
+	let t = as(e);
+	return t ? ss(t) : null;
 }
-function Fn(e) {
+function us(e) {
 	let t = e.proprio_id;
 	return typeof t == "string" && t.trim() !== "" ? t.trim() : null;
 }
-function In(e) {
+function ds(e) {
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e) {
-		let e = Fn(n.feature.getProperties());
+		let e = us(n.feature.getProperties());
 		e && t.add(e);
 	}
 	return Array.from(t);
 }
-async function Ln(e) {
-	await Nn(In(e).map((e) => An(e)).filter((e) => e !== null));
+async function fs(e) {
+	await cs(ds(e).map((e) => as(e)).filter((e) => e !== null));
 }
 // src/interaction/geodesyPopupTemplate.ts
-function Rn(e, t = I, n = {}) {
-	let r = e.getProperties(), i = R(r, t), a = n.pictoUrlMaps ?? D, o = {};
-	return z(F(r, t), t).forEach(([e, n]) => {
-		let r = L(e, t);
+function ps(e, t = B, n = {}) {
+	let r = e.getProperties(), i = H(r, t), a = n.pictoUrlMaps ?? E, o = {};
+	return U(R(r, t), t).forEach(([e, n]) => {
+		let r = V(e, t);
 		o[e] = {
 			title: r,
-			visible: (t) => !N(t.get(e)),
-			...ft(e) ? { format: (e, t) => {
-				let n = t.get(b), i = He(e, {
+			visible: (t) => !P(t.get(e)),
+			...sr(e) ? { format: (e, t) => {
+				let n = t.get(b), i = on(e, {
 					pictoUrlMaps: a,
 					layerId: n
 				});
-				return i ? ht(i, r) : String(e);
-			} } : P(e, n) ? { format: (e) => ht(e, r) } : dt(e, n) ? { format: (e) => mt(e) } : {}
+				return i ? lr(i, r) : String(e);
+			} } : I(e, n) ? { format: (e) => lr(e, r) } : F(e, n) ? { format: (e) => cr(e) } : {}
 		};
 	}), {
 		title: i,
@@ -1166,17 +1156,11 @@ function Rn(e, t = I, n = {}) {
 	};
 }
 // src/cache/geodesyFeatureInfoCache.ts
-var Y = new Ge(128);
-function zn(e) {
-	return Y.get(e);
-}
-function Bn(e, t) {
-	Y.set(e, t);
-}
-function Vn() {
+var Y = new ln(128);
+function ms() {
 	Y.clear();
 }
-function Hn() {
+function hs() {
 	let e = 0;
 	return Y.forEach((t, n) => {
 		e += n.length * 2, e += t.length * 2;
@@ -1186,9 +1170,9 @@ function Hn() {
 	};
 }
 // src/utils/fetchWithTimeout.ts
-var Un = 5e3;
-async function Wn(e, t = {}) {
-	let { timeoutMs: n = Un, signal: r, ...i } = t, a = new AbortController(), o = window.setTimeout(() => a.abort(), n);
+var gs = 5e3;
+async function _s(e, t = {}) {
+	let { timeoutMs: n = gs, signal: r, ...i } = t, a = new AbortController(), o = window.setTimeout(() => a.abort(), n);
 	r && (r.aborted ? a.abort() : r.addEventListener("abort", () => a.abort(), { once: !0 }));
 	try {
 		return await fetch(e, {
@@ -1200,26 +1184,25 @@ async function Wn(e, t = {}) {
 	}
 }
 // src/wms/mergeGeodesyFeatureHits.ts
-function Gn(e) {
+function ec(e) {
 	return e != null && typeof e != "object";
 }
-function Kn(e, t) {
-	for (let [n, r] of Object.entries(t)) Gn(r) && String(r).trim() !== "" && e.set(n.toLowerCase(), {
-		key: n,
-		value: r
-	});
-}
-function qn(e, t) {
+function tc(e, t) {
 	let n = /* @__PURE__ */ new Map();
-	return Kn(n, t), Object.fromEntries([...n.values()].map(({ key: e, value: t }) => [e, t]));
+	return function(e, t) {
+		for (let [n, r] of Object.entries(t)) ec(r) && String(r).trim() !== "" && e.set(n.toLowerCase(), {
+			key: n,
+			value: r
+		});
+	}(n, t), Object.fromEntries([...n.values()].map(({ key: e, value: t }) => [e, t]));
 }
-function Jn(e, t) {
+function nc(e, t) {
 	if (t in e) return e[t];
 	let n = t.toLowerCase(), r = Object.keys(e).find((e) => e.toLowerCase() === n);
 	return r ? e[r] : void 0;
 }
-function Yn(e, t = "Point géodésique", n = B) {
-	let r = String(Jn(e, "groupe_type") ?? "").trim();
+function rc(e, t = "Point géodésique", n = W) {
+	let r = String(nc(e, "groupe_type") ?? "").trim();
 	if (!r) return t;
 	let i = r.toLowerCase();
 	return n.layers.find((e) => e.id !== n.dataLayerId && [
@@ -1228,9 +1211,9 @@ function Yn(e, t = "Point géodésique", n = B) {
 		e.title
 	].map((e) => e.toLowerCase()).some((t) => i.includes(t) || t.includes(i) || i === e.id.toLowerCase()))?.title ?? r;
 }
-function Xn(e, t, n = B) {
+function ic(e, t, n = W) {
 	if (t.length === 0) return !1;
-	let r = String(Jn(e, "groupe_type") ?? "").trim();
+	let r = String(nc(e, "groupe_type") ?? "").trim();
 	if (!r) return !0;
 	let i = r.toLowerCase();
 	return t.some((e) => {
@@ -1242,38 +1225,37 @@ function Xn(e, t, n = B) {
 		].map((e) => e.toLowerCase()).some((e) => i.includes(e) || e.includes(i) || i === t.id.toLowerCase()) : !1;
 	});
 }
-function Zn(e, t) {
+function ac(e, t) {
 	return e.layerId === t.dataLayerId ? {
 		...e,
-		layerTitle: Yn(e.feature.getProperties(), e.layerTitle, t)
+		layerTitle: rc(e.feature.getProperties(), e.layerTitle, t)
 	} : e;
 }
-function Qn(t, n, r) {
-	let i = new e(qn(t.feature.getProperties(), n.feature.getProperties())), a = n.feature.getGeometry() ?? t.feature.getGeometry();
+function oc(t, n, r) {
+	let i = new e(tc(t.feature.getProperties(), n.feature.getProperties())), a = n.feature.getGeometry() ?? t.feature.getGeometry();
 	a && i.setGeometry(a.clone());
 	let o = t.feature.get("coordinate") ?? n.feature.get("coordinate");
 	return o !== void 0 && i.set("coordinate", o), {
-		layerTitle: Yn(i.getProperties(), t.layerTitle, r),
+		layerTitle: rc(i.getProperties(), t.layerTitle, r),
 		layerId: r.dataLayerId,
 		feature: i
 	};
 }
-function $n(e, t = B) {
+function sc(e, t = W) {
 	if (e.length === 0) return e;
-	let n = new Set(t.networkLayerIds), r = e.filter((e) => e.layerId === t.dataLayerId).map((e) => Zn(e, t));
+	let n = new Set(t.networkLayerIds), r = e.filter((e) => e.layerId === t.dataLayerId).map((e) => ac(e, t));
 	if (r.length > 0) return r;
-	if (e.length <= 1) return e.map((e) => Zn(e, t));
+	if (e.length <= 1) return e.map((e) => ac(e, t));
 	let i = e.filter((e) => e.layerId !== void 0 && n.has(e.layerId))[0], a = e.find((e) => e.layerId === t.dataLayerId);
-	return i && a ? [Qn(i, a, t)] : e.map((e) => Zn(e, t));
+	return i && a ? [oc(i, a, t)] : e.map((e) => ac(e, t));
 }
 // src/wms/queryGeodesyAtCoordinate.ts
-var er = "application/json", tr = "text/html";
-function nr(e) {
-	let t = e.getLayers().getArray().find((e) => e instanceof s && e.get("name") === "geodesyGroup");
-	return t instanceof s ? t : null;
-}
-function rr(e, t) {
-	let n = nr(e);
+var cc = "application/json", lc = "text/html";
+function uc(e, t) {
+	let n = function(e) {
+		let t = e.getLayers().getArray().find((e) => e instanceof s && e.get("name") === "geodesyGroup");
+		return t instanceof s ? t : null;
+	}(e);
 	if (!n) return [];
 	let r = t.layerIds ? new Set(t.layerIds) : null;
 	return n.getLayers().getArray().flatMap((e) => {
@@ -1286,15 +1268,7 @@ function rr(e, t) {
 		}];
 	});
 }
-function ir(e) {
-	let t = q(e), n = new Set(t.networkLayerIds);
-	return rr(e, { visibleOnly: !0 }).map((e) => e.layerId).filter((e) => n.has(e));
-}
-function ar(e) {
-	let t = /* @__PURE__ */ new Set();
-	return e.filter((e) => !t.has(e.layerId) && (t.add(e.layerId), !0));
-}
-function or(e, t) {
+function dc(e, t) {
 	try {
 		let n = JSON.parse(e);
 		return n.features?.length ? new g().readFeatures(n, { featureProjection: t }) : [];
@@ -1302,7 +1276,7 @@ function or(e, t) {
 		return [];
 	}
 }
-function sr(t, n) {
+function fc(t, n) {
 	if (!t.includes("table.featureInfo")) return [];
 	let r = new DOMParser().parseFromString(t, "text/html").querySelector("table.featureInfo");
 	if (!r) return [];
@@ -1314,17 +1288,7 @@ function sr(t, n) {
 	let o = new e(i);
 	return o.set("coordinate", n), [o];
 }
-function cr(t, n) {
-	let r = new DOMParser().parseFromString(t, "text/html").querySelector("table.featureInfo");
-	return r ? [new e({
-		_caption: r.querySelector("caption")?.textContent?.trim() ?? n,
-		_htmlSnippet: r.outerHTML
-	})] : [];
-}
-function lr(e) {
-	return e.includes("ServiceExceptionReport") || e.includes("<ServiceException");
-}
-async function ur(e, t, n, r, i) {
+async function pc(e, t, n, r, i) {
 	let a = e.getParams().LAYERS, o = e.getFeatureInfoUrl(t, n, r, {
 		INFO_FORMAT: i,
 		QUERY_LAYERS: a,
@@ -1333,83 +1297,94 @@ async function ur(e, t, n, r, i) {
 		STYLES: ""
 	});
 	if (!o) return null;
-	let s = zn(o);
+	let s = function(e) {
+		return Y.get(e);
+	}(o);
 	if (s !== void 0) return s;
-	let c = await Wn(o, { timeoutMs: 5e3 });
+	let c = await _s(o, { timeoutMs: 5e3 });
 	if (!c.ok) return null;
 	let l = await c.text();
-	return lr(l) ? null : (Bn(o, l), l);
+	return l.includes("ServiceExceptionReport") || l.includes("<ServiceException") ? null : (function(e, t) {
+		Y.set(e, t);
+	}(o, l), l);
 }
-async function dr(e, t, n, r) {
-	let i = e.layer.getSource();
-	if (!i) return [];
-	let a = or(await ur(i, t, n, r, er) ?? "", r);
-	if (a.length === 0) {
-		let o = await ur(i, t, n, r, tr) ?? "";
-		a = sr(o, t), a.length === 0 && o.includes("table.featureInfo") && (a = cr(o, e.layerTitle));
+async function mc(t, n, r, i) {
+	let a = t.layer.getSource();
+	if (!a) return [];
+	let o = dc(await pc(a, n, r, i, cc) ?? "", i);
+	if (o.length === 0) {
+		let s = await pc(a, n, r, i, lc) ?? "";
+		(o = fc(s, n)).length === 0 && s.includes("table.featureInfo") && (o = function(t, n) {
+			let r = new DOMParser().parseFromString(t, "text/html").querySelector("table.featureInfo");
+			return r ? [new e({
+				_caption: r.querySelector("caption")?.textContent?.trim() ?? n,
+				_htmlSnippet: r.outerHTML
+			})] : [];
+		}(s, t.layerTitle));
 	}
-	return a.map((t) => ({
-		layerTitle: e.layerTitle,
-		layerId: e.layerId,
-		feature: t
+	return o.map((e) => ({
+		layerTitle: t.layerTitle,
+		layerId: t.layerId,
+		feature: e
 	}));
 }
-async function fr(e, t, n = {}) {
+async function hc(e, t, n = {}) {
 	let r = e.getView(), i = r.getResolution(), a = r.getProjection();
 	if (i === void 0 || !a) return [];
-	let o = n.dataLayerIds ?? n.enrichmentLayerIds ?? [q(e).dataLayerId], s = n.filterByVisibleNetworkLayers ?? !0, c = ar(rr(e, {
+	let o = n.dataLayerIds ?? n.enrichmentLayerIds ?? [q(e).dataLayerId], s = n.filterByVisibleNetworkLayers ?? !0, c = function(e) {
+		let t = /* @__PURE__ */ new Set();
+		return e.filter((e) => !t.has(e.layerId) && (t.add(e.layerId), !0));
+	}(uc(e, {
 		visibleOnly: !1,
 		layerIds: o
 	}));
 	if (c.length === 0) return [];
-	let l = $n((await Promise.all(c.map((e) => dr(e, t, i, a)))).flat(), q(e));
+	let l = sc((await Promise.all(c.map((e) => mc(e, t, i, a)))).flat(), q(e));
 	if (s) {
-		let t = q(e), n = ir(e);
+		let t = q(e), n = function(e) {
+			let t = q(e), n = new Set(t.networkLayerIds);
+			return uc(e, { visibleOnly: !0 }).map((e) => e.layerId).filter((e) => n.has(e));
+		}(e);
 		if (n.length === 0) {
-			let r = Na(e);
+			let r = fm(e);
 			n = t.layers.filter((e) => e.id !== t.dataLayerId && r[e.id]).map((e) => e.id);
 		}
-		n.length > 0 && (l = l.filter((e) => Xn(e.feature.getProperties(), n, t)));
+		n.length > 0 && (l = l.filter((e) => ic(e.feature.getProperties(), n, t)));
 	}
 	return l;
 }
 // src/annex/geodesyAnnexLayerUtils.ts
-function pr(e, t) {
+function gc(e, t) {
 	if (!(e instanceof p) || !e.getVisible() || e.get("geodesyLayerKind") !== "annex") return !1;
 	let n = e.get(b);
 	return n !== void 0 && t.has(n);
 }
-function mr(e) {
-	return e;
-}
-// src/annex/queryGeodesyAnnexAtPixel.ts
-function hr(e, t, n, r) {
-	let i = e.annexLayers.find((e) => e.id === t);
-	return {
-		layerTitle: r ?? i?.title ?? "Géodésie annexe",
-		layerId: t,
-		feature: n
-	};
-}
-function gr(e, t, n = {}) {
+function _c(e, t, n = {}) {
 	let r = q(e), i = n.hitTolerance ?? 5, a = new Set(n.layerIds ?? r.annexUiLayerIds);
 	if (a.size === 0) return [];
 	let o = null;
 	return e.forEachFeatureAtPixel(t, (e, t) => {
-		if (!pr(t, a)) return;
-		let n = t.get(b), i = mr(e);
-		return o = hr(r, n, i, t.get("title")), !0;
+		if (!gc(t, a)) return;
+		let n = t.get(b);
+		return o = function(e, t, n, r) {
+			let i = e.annexLayers.find((e) => e.id === t);
+			return {
+				layerTitle: r ?? i?.title ?? "Géodésie annexe",
+				layerId: t,
+				feature: n
+			};
+		}(r, n, e, t.get("title")), !0;
 	}, {
 		hitTolerance: i,
-		layerFilter: (e) => pr(e, a)
+		layerFilter: (e) => gc(e, a)
 	}), o ? [o] : [];
 }
 // src/wfs/resolveGeodesyWfsHitFeature.ts
-function _r(e, t) {
-	let n = bn(e.get("features") ?? []);
+function el(e, t) {
+	let n = po(e.get("features") ?? []);
 	if (!n.length) return e;
 	if (n.length === 1 || !t) return n[0];
-	let r = n[0], i = Infinity;
+	let r = n[0], i = 1e400;
 	for (let e of n) {
 		let n = e.getGeometry();
 		if (!n) continue;
@@ -1418,109 +1393,107 @@ function _r(e, t) {
 	}
 	return r;
 }
-// src/wfs/queryGeodesyWfsAtPixel.ts
-function vr(e, t) {
-	return e.wfsDomainLayers.find((e) => e.id === t) && e.wfsDomainSourceLayerId ? e.wfsDomainSourceLayerId : t;
-}
-function yr(e, t, n) {
+function tl(e, t, n) {
 	let r = t.get(b);
 	if (r && n.has(r)) return r;
 	let i = e.wfsDomainSourceLayerId;
 	if (!i || e.wfsDomainLayers.length === 0 || r !== void 0 && r !== i) return null;
-	for (let r of e.wfsDomainLayers) if (n.has(r.id) && H(t, r.domaines)) return r.id;
+	for (let r of e.wfsDomainLayers) if (n.has(r.id) && K(t, r.domaines)) return r.id;
 	return null;
 }
-function br(e, t, n, r) {
-	let i = e.wfsDomainLayers.find((e) => e.id === t), a = vr(e, t), o = e.wfsLayers.find((e) => e.id === a);
+function nl(e, t, n, r) {
+	let i = e.wfsDomainLayers.find((e) => e.id === t), a = function(e, t) {
+		return e.wfsDomainLayers.find((e) => e.id === t) && e.wfsDomainSourceLayerId ? e.wfsDomainSourceLayerId : t;
+	}(e, t), o = e.wfsLayers.find((e) => e.id === a);
 	return {
 		layerTitle: r ?? i?.title ?? o?.title ?? "Géodésie WFS",
 		layerId: t,
 		feature: n
 	};
 }
-function xr(e, t, n, r) {
-	if (!wn(e)) return null;
-	let i = _r(e, t), a = yr(n, i, r);
-	return a ? br(n, a, i) : null;
+function rl(e, t, n, r) {
+	if (!_o(e)) return null;
+	let i = el(e, t), a = tl(n, i, r);
+	return a ? nl(n, a, i) : null;
 }
-function Sr(e, t, n, r, i, a) {
-	let o = En(e)?.getLayer() ?? null;
+function il(e, t, n, r, i, a) {
+	let o = ts(e)?.getLayer() ?? null;
 	if (o?.getVisible()) {
 		let s = null;
 		if (e.forEachFeatureAtPixel(t, (e, t) => {
-			if (t === o) return s = xr(e, n, r, i), s !== null;
+			if (t === o) return (s = rl(e, n, r, i)) !== null;
 		}, {
 			hitTolerance: a,
 			layerFilter: (e) => e === o
 		}), s) return s;
 	}
 	let s = null;
-	return e.forEachFeatureAtPixel(t, (e) => (s = xr(e, n, r, i), s !== null), { hitTolerance: a }), s;
+	return e.forEachFeatureAtPixel(t, (e) => (s = rl(e, n, r, i)) !== null, { hitTolerance: a }), s;
 }
-function Cr(e, t, n, r = {}) {
+function al(e, t, n, r = {}) {
 	let i = q(e), a = new Set(r.layerIds ?? i.wfsUiLayerIds);
-	return a.size === 0 ? null : xr(t, n, i, a);
+	return a.size === 0 ? null : rl(t, n, i, a);
 }
-function wr(e, t, n = {}) {
+function ol(e, t, n = {}) {
 	let r = q(e);
 	if (!r.wfsCluster.enabled) return !1;
 	let i = n.hitTolerance ?? 5, a = new Set(n.layerIds ?? r.wfsUiLayerIds);
 	if (a.size === 0) return !1;
 	let o = !1;
 	return e.forEachFeatureAtPixel(t, (e, t) => {
-		if (J(t, a) && Cn(e)) return o = !0, !0;
+		if (J(t, a) && go(e)) return o = !0, !0;
 	}, {
 		hitTolerance: i,
 		layerFilter: (e) => J(e, a)
 	}), o;
 }
-function Tr(e, t, n = {}) {
+function sl(e, t, n = {}) {
 	let r = q(e), i = n.hitTolerance ?? 5, a = new Set(n.layerIds ?? r.wfsUiLayerIds);
 	if (a.size === 0) return [];
-	let o = e.getCoordinateFromPixel(t), s = Sr(e, t, o, r, a, i);
+	let o = e.getCoordinateFromPixel(t), s = il(e, t, o, r, a, i);
 	if (s) return [s];
 	let c = null;
 	return e.forEachFeatureAtPixel(t, (e, t) => {
 		if (!J(t, a)) return;
 		let n = e;
-		if (r.wfsCluster.enabled && Cn(n)) return;
-		let i = t.get(b), s = _r(n, o);
-		return c = br(r, i, s, t.get("title")), !0;
+		if (r.wfsCluster.enabled && go(n)) return;
+		let i = t.get(b), s = el(n, o);
+		return c = nl(r, i, s, t.get("title")), !0;
 	}, {
 		hitTolerance: i,
 		layerFilter: (e) => J(e, a)
 	}), c ? [c] : [];
 }
 // src/interaction/queryGeodesyAtClick.ts
-async function Er(e, t, n, r = {}) {
+async function cl(e, t, n, r = {}) {
 	let i = r.preferWfs ?? !0;
 	if (i) {
-		let t = Tr(e, n, r.wfs);
+		let t = sl(e, n, r.wfs);
 		if (t.length > 0) return t;
-		let i = gr(e, n, r.annex);
+		let i = _c(e, n, r.annex);
 		if (i.length > 0) return i;
 	}
-	let a = await fr(e, t, r.wms);
+	let a = await hc(e, t, r.wms);
 	if (a.length > 0 || !i) return a;
-	let o = gr(e, n, r.annex);
-	return o.length > 0 ? o : Tr(e, n, r.wfs);
+	let o = _c(e, n, r.annex);
+	return o.length > 0 ? o : sl(e, n, r.wfs);
 }
 // src/interaction/geodesyPopup.ts
-var Dr = "default anim geodesy-ec";
-function Or(e, t = {}) {
+var ll = "default anim geodesy-ec";
+function ul(e, t = {}) {
 	if (t.disabled) return () => void 0;
 	let n = new h({
-		popupClass: Dr,
+		popupClass: ll,
 		closeBox: !0,
 		positioning: "auto",
 		template: (t) => {
 			let n = q(e);
-			return Rn(t, n.attributes, { pictoUrlMaps: n.wfsPictoUrlMaps });
+			return ps(t, n.attributes, { pictoUrlMaps: n.wfsPictoUrlMaps });
 		}
 	});
 	e.addOverlay(n);
 	let r = new te({
-		popupClass: Dr,
+		popupClass: ll,
 		closeBox: !0,
 		positioning: "auto"
 	});
@@ -1530,12 +1503,12 @@ function Or(e, t = {}) {
 		(async () => {
 			let t = ++i;
 			n.hide(), r.hide();
-			let o = await Er(e, a.coordinate, a.pixel);
+			let o = await cl(e, a.coordinate, a.pixel);
 			if (t !== i || o.length === 0) return;
-			await Promise.all([Qe(o), Ln(o)]);
+			await Promise.all([hn(o), fs(o)]);
 			let s = o[0].feature.get("_htmlSnippet");
 			if (s) {
-				let e = await $e(s);
+				let e = await gn(s);
 				r.show(a.coordinate, `<div class="geodesy-popup-html">${e}</div>`);
 			} else n.show(a.coordinate, o.map((e) => e.feature));
 		})();
@@ -1545,25 +1518,14 @@ function Or(e, t = {}) {
 	};
 }
 // src/wfs/geodesyWfsAttributeFilterIndex.ts
-function kr(e) {
+function dl(e) {
 	let t = /* @__PURE__ */ new Map();
 	return e.getFeatures().forEach((e) => {
-		let n = Jt(e.getProperties());
+		let n = ia(e.getProperties());
 		n && t.set(n, e.getProperties());
 	}), t;
 }
-function Ar(e) {
-	let t = /* @__PURE__ */ new Map();
-	return e.forEach(({ layerId: e, source: n }) => {
-		t.set(e, kr(n));
-	}), t;
-}
-// src/annex/parseGeodesyGdpRgp2.ts
-function jr(e) {
-	let t = (e.match(/,/g) ?? []).length;
-	return (e.match(/;/g) ?? []).length > t ? ";" : ",";
-}
-function Mr(e, t) {
+function fl(e, t) {
 	let n = [], r = "", i = !1;
 	for (let a = 0; a < e.length; a += 1) {
 		let o = e[a];
@@ -1571,157 +1533,146 @@ function Mr(e, t) {
 	}
 	return n.push(r.trim()), n;
 }
-function Nr(e) {
+function pl(e) {
 	return e.trim().toLowerCase();
 }
-function Pr(e) {
-	let [t, n] = e.split(",").map((e) => e.trim()), r = Number.parseFloat(t?.replace(",", ".") ?? ""), i = Number.parseFloat(n?.replace(",", ".") ?? "");
-	return !Number.isFinite(r) || !Number.isFinite(i) ? null : {
-		longitude: r,
-		latitude: i
-	};
-}
-function Fr(e) {
-	return e.findIndex((e) => {
-		let t = Nr(e);
-		return t === "longitude,latitude" || t === "lon,lat";
-	});
-}
-function Ir(t, n, r, i) {
+function ml(t, n, r, i) {
 	let a = {};
 	t.forEach((e, t) => {
 		let r = n[t]?.trim();
-		r && (a[Nr(e)] = r);
+		r && (a[pl(e)] = r);
 	});
-	let s = Fr(t);
+	let s = t.findIndex((e) => {
+		let t = pl(e);
+		return t === "longitude,latitude" || t === "lon,lat";
+	});
 	if (s < 0) return null;
-	let c = Pr(n[s] ?? "");
+	let c = function(e) {
+		let [t, n] = e.split(",").map((e) => e.trim()), r = Number.parseFloat(t?.replace(",", ".") ?? ""), i = Number.parseFloat(n?.replace(",", ".") ?? "");
+		return !Number.isFinite(r) || !Number.isFinite(i) ? null : {
+			longitude: r,
+			latitude: i
+		};
+	}(n[s] ?? "");
 	if (!c) return null;
 	a.longitude = String(c.longitude), a.latitude = String(c.latitude);
 	let l = ne([c.longitude, c.latitude], r, i), u = new e(a);
 	return u.setGeometry(new o(l)), u.setId(a.nom ?? void 0), u;
 }
-function Lr(e, t = {}) {
+function hl(e, t = {}) {
 	let { dataProjection: n = "EPSG:4326", featureProjection: r = "EPSG:3857" } = t, i = e.split(/\r?\n/).map((e) => e.trim()).filter((e) => e.length > 0 && !e.startsWith("#"));
 	if (i.length < 2) return [];
-	let a = jr(i[0]), o = Mr(i[0], a);
+	let a = function(e) {
+		let t = (e.match(/,/g) ?? []).length;
+		return (e.match(/;/g) ?? []).length > t ? ";" : ",";
+	}(i[0]), o = fl(i[0], a);
 	return i.slice(1).flatMap((e) => {
-		let t = Mr(e, a), i = Ir(o, t, n, r);
+		let t = fl(e, a), i = ml(o, t, n, r);
 		return i ? [i] : [];
 	});
 }
 // src/annex/loadGeodesyAnnexFeatures.ts
-var Rr = /* @__PURE__ */ new Map(), zr = /* @__PURE__ */ new Map();
-function Br(e, t) {
-	return `${e.url}|${e.format}|${t}`;
+var gl = /* @__PURE__ */ new Map(), _l = /* @__PURE__ */ new Map();
+function eu(e, t) {
+	return function(e, t) {
+		return `${e.url}|${e.format}|${t}`;
+	}(e, t?.wfsDataProjection ?? "EPSG:4326");
 }
-function Vr(e, t) {
-	return Br(e, t?.wfsDataProjection ?? "EPSG:4326");
-}
-function Hr(e, t) {
+function tu(e, t) {
 	if (!e) {
-		Rr.clear(), zr.clear();
+		gl.clear(), _l.clear();
 		return;
 	}
-	let n = Vr(e, t);
-	Rr.delete(n), zr.delete(n);
+	let n = eu(e, t);
+	gl.delete(n), _l.delete(n);
 }
-function Ur(e) {
-	let t = Vr(e.definition, e.catalog), n = zr.get(t);
+function nu(e) {
+	let t = eu(e.definition, e.catalog), n = _l.get(t);
 	return n === void 0 ? null : new Date(n);
 }
-function Wr(e, t, n) {
-	switch (e.format) {
-		case "gdp-rgp2": return Lr(t, { dataProjection: n });
-		default: return [];
-	}
-}
-async function Gr(e) {
-	let t = await Wn(e, { credentials: "omit" });
+async function ru(e) {
+	let t = await _s(e, {
+		credentials: "omit",
+		cache: "no-cache"
+	});
 	if (!t.ok) throw Error(`[gdp-tools] Annex fetch failed (${t.status}) for ${e}`);
 	return t.text();
 }
-async function Kr(e) {
-	let { definition: t, catalog: n } = e, r = Vr(t, n), i = Rr.get(r);
-	return i || (i = Gr(t.url).then((e) => Wr(t, e, n?.wfsDataProjection ?? "EPSG:4326")).then((e) => (zr.set(r, Date.now()), e)), Rr.set(r, i)), i;
+async function iu(e) {
+	let { definition: t, catalog: n } = e, r = eu(t, n), i = gl.get(r);
+	return i || (i = ru(t.url).then((e) => function(e, t, n) {
+		return e.format === "gdp-rgp2" ? hl(t, { dataProjection: n }) : [];
+	}(t, e, n?.wfsDataProjection ?? "EPSG:4326")).then((e) => (_l.set(r, Date.now()), e)), gl.set(r, i)), i;
 }
 // src/annex/geodesyGdpRgp2Dispo.ts
-var qr = "Non disponible", Jr = "Disponible", X = {
+var au = "Non disponible", ou = "Disponible", X = {
 	full: "#26a581",
 	partial: "#f18345",
 	none: "#f72525",
 	down: "#6c6661"
-}, Yr = {
+}, su = {
 	full: "Station opérationnelle",
 	partial: "Station opérationnelle, données en attente",
 	none: "Données manquantes",
 	down: "Station en panne"
 };
-function Xr(e) {
+function cu(e) {
 	if (e == null) return "";
 	let t = String(e).trim().toLowerCase();
 	return !t || t === "null" ? "" : t;
 }
-function Zr(e) {
-	return e === "1" ? "available" : e === "0" ? "unavailable" : null;
-}
-function Qr(e) {
-	let t = Xr(e);
+function lu(e) {
+	let t = cu(e);
 	return !t || !/^[01]+$/.test(t) ? ["unavailable"] : t.split("").flatMap((e) => {
-		let t = Zr(e);
+		let t = e === "1" ? "available" : e === "0" ? "unavailable" : null;
 		return t ? [t] : [];
 	});
 }
-function $r(e) {
-	return e === "1" ? Jr : e === "0" ? qr : e;
+function uu(e) {
+	return e === "1" ? ou : e === "0" ? au : e;
 }
-function ei(e) {
-	let t = Xr(e);
-	return t ? /^[01]+$/.test(t) ? t.split("").map($r).join(", ") : String(e).trim() : qr;
+function du(e) {
+	let t = cu(e);
+	return t ? /^[01]+$/.test(t) ? t.split("").map(uu).join(", ") : String(e).trim() : au;
 }
-function ti(e) {
-	let t = Xr(e);
+function fu(e) {
+	let t = cu(e);
 	return t !== "" && /^[01]+$/.test(t);
 }
-function ni(e) {
-	if (!ti(e)) return "down";
-	let t = Qr(e), n = t.filter((e) => e === "available").length;
+function pu(e) {
+	if (!fu(e)) return "down";
+	let t = lu(e), n = t.filter((e) => e === "available").length;
 	return n === 0 ? "none" : n === t.length ? "full" : "partial";
 }
-function ri(e) {
-	let t = Xr(e);
+function mu(e) {
+	let t = cu(e);
 	return !t || !/^[01]+$/.test(t) ? !1 : t.split("").every((e) => e === "1");
 }
-// src/style/geodesyAnnexStyle.ts
-function ii(e) {
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
+function hu(e) {
+	let t = `data:image/svg+xml;utf8,${encodeURIComponent(function(e) {
+		return `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
 <circle cx="14" cy="14" r="6.5" fill="${e}"/>
 </svg>`;
-}
-function ai(e) {
-	let t = `data:image/svg+xml;utf8,${encodeURIComponent(ii(e))}`;
+	}(e))}`;
 	return new a({ image: new r({
 		src: t,
 		anchor: [.5, .5]
 	}) });
 }
-var oi = {
-	full: ai(X.full),
-	partial: ai(X.partial),
-	none: ai(X.none),
-	down: ai(X.down)
+var gu = {
+	full: hu(X.full),
+	partial: hu(X.partial),
+	none: hu(X.none),
+	down: hu(X.down)
 };
-function si() {
-	return (t) => t instanceof e ? oi[ni(t.get("dispo"))] : oi.down;
+function _u() {
+	return (t) => t instanceof e ? gu[pu(t.get("dispo"))] : gu.down;
 }
 // src/layers/geodesyAnnexLayer.ts
-var ci = 55;
-function li(e, t) {
-	return t === void 0 ? (e.format, si()) : t;
-}
-function ui(e, t) {
+var ed = 55;
+function td(e, t) {
 	let n = new v();
-	return Kr({
+	return iu({
 		definition: e,
 		catalog: t
 	}).then((e) => {
@@ -1730,8 +1681,8 @@ function ui(e, t) {
 		console.error(`[gdp-tools] Failed to load annex layer "${e.id}".`, t);
 	}), n;
 }
-function di(e, t = {}) {
-	let { visible: n = !1, catalog: r = B, style: i } = t, a = r.annexLayerIds.indexOf(e.id);
+function nd(e, t = {}) {
+	let { visible: n = !1, catalog: r = W, style: i } = t, a = r.annexLayerIds.indexOf(e.id);
 	return new p({
 		properties: {
 			title: e.title,
@@ -1740,13 +1691,15 @@ function di(e, t = {}) {
 			[C]: "annex"
 		},
 		visible: n,
-		source: ui(e, r),
-		style: li(e, i),
-		zIndex: ci + Math.max(a, 0)
+		source: td(e, r),
+		style: function(e, t) {
+			return t === void 0 ? (e.format, _u()) : t;
+		}(e, i),
+		zIndex: ed + Math.max(a, 0)
 	});
 }
 // src/style/geodesyWfsClusterStyle.ts
-var fi = {
+var rd = {
 	strokeColor: "#ffffff",
 	textColor: "#ffffff",
 	minRadius: 8,
@@ -1758,7 +1711,7 @@ var fi = {
 	mediumClusterThreshold: 8,
 	largeClusterThreshold: 25
 };
-function pi(e) {
+function id(e) {
 	let t = e.trim().match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
 	return t ? [
 		Number(t[1]),
@@ -1767,65 +1720,63 @@ function pi(e) {
 		t[4] === void 0 ? 1 : Number(t[4])
 	] : null;
 }
-function mi(e, t, n, r) {
+function ad(e, t, n, r) {
 	return `rgba(${Math.round(e)}, ${Math.round(t)}, ${Math.round(n)}, ${r.toFixed(2)})`;
 }
-function hi(e, t) {
-	let n = pi(e);
+function od(e, t) {
+	let n = id(e);
 	return n ? [
 		n[0],
 		n[1],
 		n[2]
 	] : t;
 }
-function gi(e, t) {
-	return e > t.largeClusterThreshold ? hi(t.largeClusterColor, [
+function sd(e, t) {
+	return e > t.largeClusterThreshold ? od(t.largeClusterColor, [
 		192,
 		0,
 		0
-	]) : e > t.mediumClusterThreshold ? hi(t.mediumClusterColor, [
+	]) : e > t.mediumClusterThreshold ? od(t.mediumClusterColor, [
 		255,
 		128,
 		0
-	]) : hi(t.smallClusterColor, [
+	]) : od(t.smallClusterColor, [
 		0,
 		128,
 		0
 	]);
 }
-function _i(e, t) {
+function cd(e, t) {
 	if (t.fillColor) return t.fillColor;
-	let [n, r, i] = gi(e, t);
-	return mi(n, r, i, 1);
+	let [n, r, i] = sd(e, t);
+	return ad(n, r, i, 1);
 }
-function vi(e, t) {
-	return Math.max(t.minRadius, Math.min(e * t.radiusScale, t.maxRadius));
-}
-var yi = 6, bi = 15;
-function xi(e, t) {
-	let n = pi(e), r = n ? mi(n[0], n[1], n[2], .5) : e, a = 2 * Math.PI * t / yi;
-	return new i({
-		color: r,
-		width: bi,
-		lineDash: [
-			0,
-			a,
-			a,
-			a,
-			a,
-			a,
-			a
-		],
-		lineCap: "butt"
-	});
-}
-function Si(e, r) {
-	let o = vi(e, r), s = _i(e, r);
+var ld = 6, ud = 15;
+function dd(e, r) {
+	let o = function(e, t) {
+		return Math.max(t.minRadius, Math.min(e * t.radiusScale, t.maxRadius));
+	}(e, r), s = cd(e, r);
 	return new a({
 		image: new t({
 			radius: o,
 			fill: new n({ color: s }),
-			stroke: xi(s, o)
+			stroke: function(e, t) {
+				let n = id(e), r = n ? ad(n[0], n[1], n[2], .5) : e, a = 2 * Math.PI * t / ld;
+				return new i({
+					color: r,
+					width: ud,
+					lineDash: [
+						0,
+						a,
+						a,
+						a,
+						a,
+						a,
+						a
+					],
+					lineCap: "butt"
+				});
+			}(s, o)
 		}),
 		text: new ie({
 			text: String(e),
@@ -1837,38 +1788,38 @@ function Si(e, r) {
 		})
 	});
 }
-function Ci(e, t = {}) {
+function fd(e, t = {}) {
 	let n = {
-		...fi,
+		...rd,
 		...t
 	}, r = /* @__PURE__ */ new Map();
 	return (t, i) => {
-		let a = t, o = Sn(a);
+		let a = t, o = ho(a);
 		if (o > 1) {
 			let e = r.get(o);
-			return e || (e = Si(o, n), r.set(o, e)), e;
+			return e || (e = dd(o, n), r.set(o, e)), e;
 		}
-		return e(xn(a)[0] ?? a, i);
+		return e(mo(a)[0] ?? a, i);
 	};
 }
-function wi(e, t) {
-	return Ci(typeof e == "function" ? e : () => e, t);
+function pd(e, t) {
+	return fd(typeof e == "function" ? e : () => e, t);
 }
 // src/style/geodesyWfsDisplayFilterStyle.ts
-function Ti(t, n = {}) {
-	let r = typeof t == "function" ? t : () => t, i = n.cluster ? wi(r) : r, a = n.domaines ?? [], o = n.attributeFilters ?? [], s = n.attributeFilterValues;
+function md(t, n = {}) {
+	let r = typeof t == "function" ? t : () => t, i = n.cluster ? pd(r) : r, a = n.domaines ?? [], o = n.attributeFilters ?? [], s = n.attributeFilterValues;
 	return (t, r) => {
 		if (!(t instanceof e)) return i(t, r);
-		if (a.length > 0 && !H(t, a)) return [];
+		if (a.length > 0 && !K(t, a)) return [];
 		let c = s?.values ?? {};
-		return o.length > 0 && !mn(t, o, c, {
+		return o.length > 0 && !so(t, o, c, {
 			domainSourceLayerId: n.domainSourceLayerId,
 			auxiliaryPropertiesByLayerId: s?.auxiliaryPropertiesByLayerId
 		}) ? [] : i(t, r);
 	};
 }
 // src/layers/geodesyAnimatedClusterLayer.ts
-var Ei = class extends se {
+var hd = class extends se {
 	getClusterForFeature(e, t) {
 		let n = e.getId();
 		for (let r of t) {
@@ -1881,7 +1832,7 @@ var Ei = class extends se {
 	}
 };
 // src/wfs/buildGeodesyWfsGetFeatureUrl.ts
-function Di(e, t, n = {}) {
+function gd(e, t, n = {}) {
 	let { bboxOrder: r = "latLon", paddingRatio: i = 0, bboxCrs: a } = n, [o, s, c, l] = re(e, t, "EPSG:4326");
 	if (i > 0) {
 		let e = (c - o) * i, t = (l - s) * i;
@@ -1900,44 +1851,37 @@ function Di(e, t, n = {}) {
 	]).join(",");
 	return a ? `${u},${a}` : u;
 }
-function Oi(e) {
-	return e.startsWith("2.");
-}
-function ki(e) {
+function _d(e) {
 	let { wfsUrl: t, typeName: n, bbox: r, cqlFilter: i, propertyNames: a, apiKey: o, version: s = "2.0.0", outputFormat: c = "application/json", useCacheBuster: l = !0 } = e, u = new URLSearchParams({
 		SERVICE: "WFS",
 		VERSION: s,
 		REQUEST: "GetFeature",
 		OUTPUTFORMAT: c
 	});
-	return r && u.set("bbox", r), i && u.set("CQL_FILTER", i), a?.length && u.set("PROPERTYNAME", a.join(",")), Oi(s) ? u.set("typeNames", n) : u.set("TYPENAME", n), o && u.set("apikey", o), l && u.set("_t", String(Date.now())), `${t}${t.includes("?") ? "&" : "?"}${u.toString()}`;
+	return r && u.set("bbox", r), i && u.set("CQL_FILTER", i), a?.length && u.set("PROPERTYNAME", a.join(",")), s.startsWith("2.") ? u.set("typeNames", n) : u.set("TYPENAME", n), o && u.set("apikey", o), l && u.set("_t", String(Date.now())), `${t}${t.includes("?") ? "&" : "?"}${u.toString()}`;
 }
 // src/wfs/parseGeodesyWfsCsv.ts
-var Ai = new ce(), ji = /* @__PURE__ */ new Set([
+var ef = new ce(), tf = /* @__PURE__ */ new Set([
 	"the_geom",
 	"geom",
 	"geometry",
 	"wkt",
 	"shape",
 	"geometrie"
-]), Mi = /* @__PURE__ */ new Set([
+]), nf = /* @__PURE__ */ new Set([
 	"lon",
 	"longitude",
 	"x",
 	"coord_x",
 	"cg1_coord1"
-]), Ni = /* @__PURE__ */ new Set([
+]), rf = /* @__PURE__ */ new Set([
 	"lat",
 	"latitude",
 	"y",
 	"coord_y",
 	"cg1_coord2"
 ]);
-function Pi(e) {
-	let t = (e.match(/,/g) ?? []).length;
-	return (e.match(/;/g) ?? []).length > t ? ";" : ",";
-}
-function Fi(e, t) {
+function af(e, t) {
 	let n = [], r = "", i = !1;
 	for (let a = 0; a < e.length; a += 1) {
 		let o = e[a];
@@ -1945,26 +1889,23 @@ function Fi(e, t) {
 	}
 	return n.push(r.trim()), n;
 }
-function Ii(e) {
+function of(e) {
 	return e.trim().toLowerCase();
 }
-function Li(e, t) {
-	return e.findIndex((e) => t.has(Ii(e)));
+function sf(e, t) {
+	return e.findIndex((e) => t.has(of(e)));
 }
-function Ri(e) {
-	return e.findIndex((e) => ji.has(Ii(e)));
-}
-function zi(t, n, r, i) {
+function cf(t, n, r, i) {
 	let a = {};
 	t.forEach((e, t) => {
 		let r = n[t]?.trim();
 		r && (a[e] = r);
 	});
-	let s = Ri(t);
+	let s = t.findIndex((e) => tf.has(of(e)));
 	if (s >= 0) {
 		let e = n[s]?.trim();
 		if (e) try {
-			let t = Ai.readFeature(e, {
+			let t = ef.readFeature(e, {
 				dataProjection: r,
 				featureProjection: i
 			});
@@ -1973,7 +1914,7 @@ function zi(t, n, r, i) {
 			return null;
 		}
 	}
-	let c = Li(t, Mi), l = Li(t, Ni);
+	let c = sf(t, nf), l = sf(t, rf);
 	if (c >= 0 && l >= 0) {
 		let t = Number.parseFloat(n[c]?.replace(",", ".") ?? ""), s = Number.parseFloat(n[l]?.replace(",", ".") ?? "");
 		if (Number.isFinite(t) && Number.isFinite(s)) {
@@ -1983,22 +1924,25 @@ function zi(t, n, r, i) {
 	}
 	return null;
 }
-function Bi(e, t = {}) {
+function lf(e, t = {}) {
 	let { dataProjection: n = "EPSG:4326", featureProjection: r = "EPSG:3857" } = t, i = e.split(/\r?\n/).map((e) => e.trim()).filter((e) => e.length > 0);
 	if (i.length < 2) return [];
-	let a = Pi(i[0]), o = Fi(i[0], a);
+	let a = function(e) {
+		let t = (e.match(/,/g) ?? []).length;
+		return (e.match(/;/g) ?? []).length > t ? ";" : ",";
+	}(i[0]), o = af(i[0], a);
 	return i.slice(1).flatMap((e) => {
-		let t = Fi(e, a), i = zi(o, t, n, r);
+		let t = af(e, a), i = cf(o, t, n, r);
 		return i ? [i] : [];
 	});
 }
 // src/wfs/parseGeodesyWfsGeoJson.ts
-var Vi = new g();
-function Hi(e, t = {}) {
+var uf = new g();
+function df(e, t = {}) {
 	let { dataProjection: n = "EPSG:4326", featureProjection: r = "EPSG:3857" } = t;
 	try {
 		let t = JSON.parse(e);
-		return t.features?.length ? Vi.readFeatures(t, {
+		return t.features?.length ? uf.readFeatures(t, {
 			dataProjection: n,
 			featureProjection: r
 		}) : [];
@@ -2007,29 +1951,16 @@ function Hi(e, t = {}) {
 	}
 }
 // src/wfs/loadGeodesyWfsFeatures.ts
-var Ui = 15e3;
-function Wi(e) {
-	let t = e.trim().toLowerCase();
-	return t.includes("serviceexception") || t.includes("exceptionreport") || t.startsWith("<?xml");
-}
-function Gi(e, t, n, r) {
-	return t.responseFormat === "geojson" ? Hi(e, {
-		dataProjection: n.wfsDataProjection,
-		featureProjection: r.getCode()
-	}) : Bi(e, {
-		dataProjection: n.wfsDataProjection,
-		featureProjection: r.getCode()
-	});
-}
-async function Ki(e) {
-	let { catalog: t, definition: n, extent: r, projection: i, timeoutMs: a = Ui } = e;
-	if (!Ae(n, t.wfsApiKey)) return [];
-	let o = Di(r, i, {
+var ff = 15e3;
+async function pf(e) {
+	let { catalog: t, definition: n, extent: r, projection: i, timeoutMs: a = ff } = e;
+	if (!ft(n, t.wfsApiKey)) return [];
+	let o = gd(r, i, {
 		bboxOrder: n.bboxOrder,
 		paddingRatio: t.wfsBboxPaddingRatio,
 		bboxCrs: n.bboxCrs
-	}), s = ki({
-		wfsUrl: je(n, t.wfsUrl),
+	}), s = _d({
+		wfsUrl: pt(n, t.wfsUrl),
 		typeName: n.typeName,
 		apiKey: n.requiresApiKey ? t.wfsApiKey : void 0,
 		bbox: o,
@@ -2043,30 +1974,41 @@ async function Ki(e) {
 	});
 	if (!c.ok) throw Error(`[gdp-tools] WFS GetFeature failed (${c.status})`);
 	let l = await c.text();
-	return !l.trim() || Wi(l) ? [] : Gi(l, n, t, i).map((e) => (e.set(b, n.id), Zt(e, n.id), e));
+	return !l.trim() || function(e) {
+		let t = e.trim().toLowerCase();
+		return t.includes("serviceexception") || t.includes("exceptionreport") || t.startsWith("<?xml");
+	}(l) ? [] : function(e, t, n, r) {
+		return t.responseFormat === "geojson" ? df(e, {
+			dataProjection: n.wfsDataProjection,
+			featureProjection: r.getCode()
+		}) : lf(e, {
+			dataProjection: n.wfsDataProjection,
+			featureProjection: r.getCode()
+		});
+	}(l, n, t, i).map((e) => (e.set(b, n.id), sa(e, n.id), e));
 }
 // src/wfs/geodesyWfsClusterGeometry.ts
-function qi(e) {
+function mf(e) {
 	let { catalog: t, domaines: n, attributeFilterValues: r, domainSourceLayerId: i } = e, a = t.wfsAttributeFilters, s = {
 		domainSourceLayerId: i,
 		auxiliaryPropertiesByLayerId: r?.auxiliaryPropertiesByLayerId
 	};
 	return (e) => {
 		let t = e.getGeometry();
-		if (!(t instanceof o) || n?.length && !H(e, n)) return null;
+		if (!(t instanceof o) || n?.length && !K(e, n)) return null;
 		let i = r?.values ?? {};
-		return a.length > 0 && !mn(e, a, i, s) ? null : t;
+		return a.length > 0 && !so(e, a, i, s) ? null : t;
 	};
 }
 // src/layers/geodesyWfsLayer.ts
-var Ji = 50;
-function Yi(e) {
+var hf = 50;
+function gf(e) {
 	return e.wfsCluster.maxResolution;
 }
-function Xi(e, t) {
+function _f(e, t) {
 	return new v({
 		strategy: ae,
-		loader: async (n, r, i) => Ki({
+		loader: async (n, r, i) => pf({
 			catalog: t,
 			definition: e,
 			extent: n,
@@ -2074,38 +2016,34 @@ function Xi(e, t) {
 		})
 	});
 }
-function Zi(e, t, n) {
+function ep(e, t, n) {
 	return new oe({
 		distance: t.wfsCluster.distance,
 		minDistance: t.wfsCluster.minDistance,
 		source: e,
-		...n ? { geometryFunction: qi(n) } : {}
+		...n ? { geometryFunction: mf(n) } : {}
 	});
 }
-function Qi(e, t, n) {
-	let r = Xi(e, t);
-	return t.wfsCluster.enabled ? Zi(r, t, n) : r;
-}
-function $i(e) {
+function tp(e) {
 	let { catalog: t, visible: n, source: r, style: i, zIndex: a, properties: o } = e, s = {
 		properties: o,
 		visible: n,
 		source: r,
 		style: i,
 		zIndex: a,
-		maxResolution: Yi(t),
+		maxResolution: gf(t),
 		...t.wfsCluster.enabled ? {
 			updateWhileAnimating: !0,
 			updateWhileInteracting: !0
 		} : {}
 	};
-	return t.wfsCluster.enabled ? new Ei({
+	return t.wfsCluster.enabled ? new hd({
 		...s,
 		animationDuration: t.wfsCluster.animationDuration
 	}) : new p(s);
 }
-function ea(e, t = {}) {
-	let n = t.catalog ?? B, r = n.wfsLayerIds.indexOf(e.id);
+function np(e, t = {}) {
+	let n = t.catalog ?? W, r = n.wfsLayerIds.indexOf(e.id);
 	return new p({
 		properties: {
 			title: e.title,
@@ -2114,20 +2052,23 @@ function ea(e, t = {}) {
 			[C]: "wfs"
 		},
 		visible: t.visible ?? !1,
-		source: Xi(e, n),
+		source: _f(e, n),
 		style: () => [],
-		maxResolution: Yi(n),
-		zIndex: Ji + Math.max(r, 0)
+		maxResolution: gf(n),
+		zIndex: hf + Math.max(r, 0)
 	});
 }
-function ta(e, t) {
+function rp(e, t) {
 	let { catalog: n, visible: r, layerStyle: i, layerIndex: a, clusterGeometryFilter: o } = t;
-	return $i({
+	return tp({
 		catalog: n,
 		visible: r,
-		source: Qi(e, n, o),
+		source: function(e, t, n) {
+			let r = _f(e, t);
+			return t.wfsCluster.enabled ? ep(r, t, n) : r;
+		}(e, n, o),
 		style: i,
-		zIndex: Ji + Math.max(a, 0),
+		zIndex: hf + Math.max(a, 0),
 		properties: {
 			title: e.title,
 			name: `geodesyWfs-${e.id}`,
@@ -2136,33 +2077,33 @@ function ta(e, t) {
 		}
 	});
 }
-function na(e, t = {}) {
-	let { visible: n = !1, catalog: r = B, style: i, clusterGeometryFilter: a } = t, o = r.wfsPictoUrlMaps[e.id], s = Le(o, i);
-	return ta(e, {
+function ip(e, t = {}) {
+	let { visible: n = !1, catalog: r = W, style: i, clusterGeometryFilter: a } = t, o = en(r.wfsPictoUrlMaps[e.id], i);
+	return rp(e, {
 		catalog: r,
 		visible: n,
-		layerStyle: r.wfsCluster.enabled ? wi(s) : s,
+		layerStyle: r.wfsCluster.enabled ? pd(o) : o,
 		layerIndex: r.wfsLayerIds.indexOf(e.id),
 		clusterGeometryFilter: a
 	});
 }
 // src/layers/geodesyWfsDomainLayer.ts
-var ra = 1;
-function ia(e, t) {
+var ap = 1;
+function op(e, t) {
 	let { catalog: n, sourceLayerId: r, source: i, pointStyle: a, baseZIndex: o, attributeFilterValues: s, visible: c = !1 } = t;
-	return $i({
+	return tp({
 		catalog: n,
 		visible: c,
 		source: i,
-		zIndex: o + ra,
+		zIndex: o + ap,
 		properties: {
 			title: e.title,
 			name: `geodesyWfsDomain-${e.id}`,
 			[b]: e.id,
 			[C]: "wfs",
-			[It]: r
+			[ui]: r
 		},
-		style: Ti(a, {
+		style: md(a, {
 			domaines: e.domaines,
 			attributeFilters: n.wfsAttributeFilters,
 			attributeFilterValues: s,
@@ -2171,32 +2112,26 @@ function ia(e, t) {
 		})
 	});
 }
-var Z = 0, aa = /* @__PURE__ */ new Set();
-function oa() {
+var Z = 0, sp = /* @__PURE__ */ new Set();
+function cp() {
 	return {
 		pendingCount: Z,
 		isLoading: Z > 0
 	};
 }
-function sa() {
-	let e = oa();
-	aa.forEach((t) => t(e));
+function lp() {
+	let e = cp();
+	sp.forEach((t) => t(e));
 }
-function ca() {
-	Z += 1, sa();
+function up(e) {
+	return cp();
 }
-function la() {
-	Z = Math.max(0, Z - 1), sa();
-}
-function ua(e) {
-	return oa();
-}
-function da(e, t) {
-	return aa.add(t), t(oa()), () => {
-		aa.delete(t);
+function dp(e, t) {
+	return sp.add(t), t(cp()), () => {
+		sp.delete(t);
 	};
 }
-function fa(e) {
+function fp(e) {
 	let t = Q(e);
 	if (!t) return [];
 	let n = /* @__PURE__ */ new Set(), r = (e) => {
@@ -2210,7 +2145,7 @@ function fa(e) {
 	};
 	return t.getLayers().forEach(r), [...n];
 }
-function pa(e) {
+function pp(e) {
 	let t = 0, n = [];
 	return {
 		acquire: () => t < e ? (t += 1, Promise.resolve()) : new Promise((e) => {
@@ -2225,17 +2160,17 @@ function pa(e) {
 		}
 	};
 }
-var ma = pa(2);
-function ha(e) {
+var mp = pp(2);
+function hp(e) {
 	return e.startsWith("image/");
 }
-function ga(e = {}) {
-	let t = e.timeoutMs ?? 6e3, n = e.maxConcurrent ? pa(e.maxConcurrent) : ma;
+var gp = function(e = {}) {
+	let t = e.timeoutMs ?? 6e3, n = e.maxConcurrent ? pp(e.maxConcurrent) : mp;
 	return (e, r) => {
 		n.acquire().then(async () => {
-			ca();
+			Z += 1, lp();
 			let i = !1, a = () => {
-				i || (i = !0, la(), n.release());
+				i || (i = !0, Z = Math.max(0, Z - 1), lp(), n.release());
 			}, o = new AbortController(), s = window.setTimeout(() => o.abort(), t);
 			try {
 				let t = await fetch(r, {
@@ -2243,7 +2178,7 @@ function ga(e = {}) {
 					mode: "cors",
 					credentials: "omit"
 				});
-				if (!t.ok || !ha(t.headers.get("content-type") ?? "")) {
+				if (!t.ok || !hp(t.headers.get("content-type") ?? "")) {
 					e.setState(ue.ERROR), a();
 					return;
 				}
@@ -2260,10 +2195,9 @@ function ga(e = {}) {
 			}
 		});
 	};
-}
-var _a = ga(), va = 20;
-function ya(e, t = {}) {
-	let { visible: n = !1, zIndexOffset: r = 0, catalog: i = B } = t, a = Nt(i, e.id);
+}(), _p = 20;
+function em(e, t = {}) {
+	let { visible: n = !1, zIndexOffset: r = 0, catalog: i = W } = t, a = si(i, e.id);
 	return new _({
 		properties: {
 			title: e.title,
@@ -2284,93 +2218,96 @@ function ya(e, t = {}) {
 				"gp-ol-ext": i.wmsGpOlExt
 			},
 			crossOrigin: "anonymous",
-			tileLoadFunction: _a
+			tileLoadFunction: gp
 		}),
-		zIndex: va + a + r
+		zIndex: _p + a + r
 	});
 }
 // src/layers/geodesyLayerGroup.ts
-var ba = 50;
-function xa(e) {
+var tm = 50;
+function nm(e) {
 	return e.getSource() || null;
 }
-function Sa(e, t, n) {
-	e.auxiliaryPropertiesByLayerId = Ar(t.flatMap(({ layerId: e, layer: t }) => {
-		let n = xa(t);
+function rm(e, t, n) {
+	e.auxiliaryPropertiesByLayerId = function(e) {
+		let t = /* @__PURE__ */ new Map();
+		return e.forEach(({ layerId: e, source: n }) => {
+			t.set(e, dl(n));
+		}), t;
+	}(t.flatMap(({ layerId: e, layer: t }) => {
+		let n = nm(t);
 		return n ? [{
 			layerId: e,
 			source: n
 		}] : [];
 	})), n.forEach((e) => e.changed());
 }
-function Ca(e, t) {
-	e.on("addfeature", t), e.on("removefeature", t), e.on("clear", t);
-}
-function wa(e, t, n, r) {
-	let i = nn(e.wfsAttributeFilters, t);
+function im(e, t, n, r) {
+	let i = da(e.wfsAttributeFilters, t);
 	if (!i.length) return [];
 	let a = i.flatMap((t) => {
 		let n = e.wfsLayers.find((e) => e.id === t);
 		if (!n) return [];
-		let r = ea(n, {
+		let r = np(n, {
 			catalog: e,
 			visible: !1
 		});
-		r.set(V, !0);
-		let i = xa(r);
+		r.set(G, !0);
+		let i = nm(r);
 		return i ? [{
 			layerId: t,
 			layer: r,
 			source: i
 		}] : [];
 	}), o = () => {
-		Sa(n, a, r);
+		rm(n, a, r);
 	};
-	return a.forEach(({ source: e }) => Ca(e, o)), o(), a.map(({ layer: e }) => e);
+	return a.forEach(({ source: e }) => function(e, t) {
+		e.on("addfeature", t), e.on("removefeature", t), e.on("clear", t);
+	}(e, o)), o(), a.map(({ layer: e }) => e);
 }
-function Ta(e, t) {
-	return e.wfsDomainLayerIds.some((e) => t[e]);
-}
-function Ea(e, t, n) {
+function am(e, t, n) {
 	let r = e.wfsDomainSourceLayerId;
 	if (!r) return [];
 	let i = e.wfsLayers.find((e) => e.id === r);
 	if (!i) throw Error(`[gdp-tools] wfsDomainSourceLayerId "${r}" is missing from the catalog.`);
-	let a = ea(i, {
+	let a = np(i, {
 		catalog: e,
-		visible: t[r] ?? Ta(e, t)
+		visible: t[r] ?? function(e, t) {
+			return e.wfsDomainLayerIds.some((e) => t[e]);
+		}(e, t)
 	});
-	a.set(V, !0);
+	a.set(G, !0);
 	let o = a.getSource();
 	if (!o) throw Error(`[gdp-tools] WFS source layer "${r}" has no vector source.`);
-	let s = e.wfsPictoUrlMaps[r], c = Le(s), l = ba + Math.max(e.wfsLayerIds.indexOf(r), 0), u = e.wfsDomainLayers.map((i) => {
-		let a = e.wfsCluster.enabled ? Zi(o, e, {
+	let s = en(e.wfsPictoUrlMaps[r]), c = tm + Math.max(e.wfsLayerIds.indexOf(r), 0), l = e.wfsDomainLayers.map((i) => {
+		let a = e.wfsCluster.enabled ? ep(o, e, {
 			catalog: e,
 			domaines: i.domaines,
 			attributeFilterValues: n,
 			domainSourceLayerId: r
 		}) : o;
-		return ia(i, {
+		return op(i, {
 			catalog: e,
 			sourceLayerId: r,
 			source: a,
-			pointStyle: c,
-			baseZIndex: l,
+			pointStyle: s,
+			baseZIndex: c,
 			attributeFilterValues: n,
 			visible: t[i.id] ?? !1
 		});
 	});
 	return [
 		a,
-		...wa(e, r, n, u),
-		...u
+		...im(e, r, n, l),
+		...l
 	];
 }
-function Da(e = {}) {
-	let t = e.catalog ?? B, { visibility: n = { RBF: !0 }, attributeFilterValues: r } = e, i = Qt(r), a = t.layers.map((e) => ya(e, {
+function om(e = {}) {
+	let t = e.catalog ?? W, { visibility: n = { RBF: !0 }, attributeFilterValues: r } = e, i = la(r), a = t.layers.map((e) => em(e, {
 		catalog: t,
 		visible: e.id === t.dataLayerId ? !1 : n[e.id] ?? !1
-	})), o = t.wfsDomainLayers.length > 0 ? Ea(t, n, i) : t.wfsLayers.map((e) => na(e, {
+	})), o = t.wfsDomainLayers.length > 0 ? am(t, n, i) : t.wfsLayers.map((e) => ip(e, {
 		catalog: t,
 		visible: n[e.id] ?? !1,
 		clusterGeometryFilter: {
@@ -2378,7 +2315,7 @@ function Da(e = {}) {
 			attributeFilterValues: i,
 			domainSourceLayerId: e.id
 		}
-	})), c = t.annexLayers.map((e) => di(e, {
+	})), c = t.annexLayers.map((e) => nd(e, {
 		catalog: t,
 		visible: n[e.id] ?? !1
 	}));
@@ -2386,8 +2323,8 @@ function Da(e = {}) {
 		properties: {
 			title: "Géodésie",
 			name: fe,
-			[bt]: t,
-			[U]: i
+			[pr]: t,
+			[ca]: i
 		},
 		layers: [
 			...a,
@@ -2401,25 +2338,25 @@ function Q(e) {
 	let t = e.getLayers().getArray().find((e) => e.get("name") === fe);
 	return t instanceof s ? t : null;
 }
-function Oa(e, t = {}) {
+function sm(e, t = {}) {
 	let n = Q(e);
 	n && e.removeLayer(n);
-	let r = Da({
+	let r = om({
 		catalog: t.catalog,
 		visibility: t.visibility,
 		attributeFilterValues: t.attributeFilterValues
 	});
 	e.addLayer(r);
-	let i = t.popup === !1, a = Or(e, {
+	let i = t.popup === !1, a = ul(e, {
 		...typeof t.popup == "object" ? t.popup : {},
 		disabled: i
-	}), o = On(e, t.catalog ?? q(e));
+	}), o = rs(e, t.catalog ?? q(e));
 	return () => {
 		o(), a(), e.removeLayer(r);
 	};
 }
 // src/geodesyLayerVisibility.ts
-function ka(e = ["RBF"], t = B) {
+function cm(e = ["RBF"], t = W) {
 	let n = new Set(e), r = Object.fromEntries(t.layers.map((e) => [e.id, e.id !== t.dataLayerId && n.has(e.id)])), i = t.wfsDomainLayerIds.length > 0 ? Object.fromEntries(t.wfsDomainLayers.map((e) => [e.id, n.has(e.id)])) : Object.fromEntries(t.wfsLayers.map((e) => [e.id, n.has(e.id)]));
 	t.wfsDomainSourceLayerId && (i[t.wfsDomainSourceLayerId] = t.wfsDomainLayerIds.some((e) => n.has(e)));
 	let a = Object.fromEntries(t.annexLayers.map((e) => [e.id, n.has(e.id)]));
@@ -2429,11 +2366,11 @@ function ka(e = ["RBF"], t = B) {
 		...a
 	};
 }
-function Aa(e, t) {
+function lm(e, t) {
 	let n = e.get(b);
-	return n ? Pt(t).includes(n) : !1;
+	return n ? ci(t).includes(n) : !1;
 }
-function ja(e, t) {
+function um(e, t) {
 	if (!e.wfsDomainSourceLayerId) return t;
 	let n = e.wfsDomainLayerIds.some((e) => t[e]);
 	return {
@@ -2441,105 +2378,101 @@ function ja(e, t) {
 		[e.wfsDomainSourceLayerId]: n
 	};
 }
-function Ma(e, t, n) {
-	let r = ja(n, t);
+function dm(e, t, n) {
+	let r = um(n, t);
 	e.getLayers().forEach((e) => {
-		if (!Aa(e, n)) return;
+		if (!lm(e, n)) return;
 		let t = e.get(b), i = t === n.dataLayerId;
 		e.setVisible(i ? !1 : r[t] ?? !1);
 	});
 }
-function Na(e) {
-	let t = q(e), n = ka([], t), r = Q(e);
+function fm(e) {
+	let t = q(e), n = cm([], t), r = Q(e);
 	if (!r) return n;
 	let i = { ...n };
 	return r.getLayers().forEach((e) => {
-		if (!Aa(e, t)) return;
+		if (!lm(e, t)) return;
 		let n = e.get(b);
 		i[n] = e.getVisible();
 	}), i;
 }
-function Pa(e, t) {
+function pm(e, t) {
 	let n = Q(e);
 	if (!n) return;
 	let r = q(e);
-	Ma(n, {
-		...Na(e),
+	dm(n, {
+		...fm(e),
 		...t
 	}, r);
 }
-function Fa(e, t, n) {
-	Pa(e, { [t]: n });
+function mm(e, t, n) {
+	pm(e, { [t]: n });
 }
-function Ia(e) {
-	let t = q(e), n = Na(e);
+function hm(e) {
+	let t = q(e), n = fm(e);
 	return t.uiLayers.some((e) => n[e.id]) || t.wfsDomainLayers.some((e) => n[e.id]) || t.wfsUiLayers.some((e) => n[e.id]) || t.annexUiLayers.some((e) => n[e.id]);
 }
 // src/geodesyWfsAttributeFilters.ts
-function La(e) {
+function gm(e) {
 	return e instanceof p && e.get("geodesyLayerKind") === "wfs" && e.get("geodesyWfsDataLayer") !== !0;
 }
-function Ra(e) {
+function _m(e) {
 	e.getLayers().forEach((e) => {
-		La(e) && e.changed();
-	});
-}
-function za(e) {
-	e.getLayers().forEach((e) => {
-		if (!La(e)) return;
+		if (!gm(e)) return;
 		let t = e.getSource();
 		t instanceof oe && t.refresh();
 	});
 }
-function Ba(e) {
-	let t = Q(e);
-	return t ? t.get("geodesyWfsAttributeFilterValues") ?? null : null;
+function eh(e) {
+	return function(e) {
+		let t = Q(e);
+		return t ? t.get("geodesyWfsAttributeFilterValues") ?? null : null;
+	}(e)?.values ?? {};
 }
-function Va(e) {
-	return Ba(e)?.values ?? {};
+function th(e) {
+	return lo(e.wfsAttributeFilters);
 }
-function Ha(e) {
-	return _n(e.wfsAttributeFilters);
-}
-function Ua(e, t) {
+function nh(e, t) {
 	let n = Q(e);
 	if (!n) return;
-	let r = n.get(U);
-	r || (r = { values: Ha(q(e)) }, n.set(U, r)), r.values = { ...t }, Dn(e), za(n), Ra(n);
+	let r = n.get(ca);
+	r || (r = { values: th(q(e)) }, n.set(ca, r)), r.values = { ...t }, ns(e), _m(n), n.getLayers().forEach((e) => {
+		gm(e) && e.changed();
+	});
 }
-function Wa(e) {
-	Ua(e, Ha(q(e)));
+function rh(e) {
+	nh(e, th(q(e)));
 }
 // src/constants/geodesyExternalUrl.ts
-var Ga = "gdp-tools";
+var ih = "gdp-tools";
 function $(e) {
 	return e?.trim() || "gdp-tools";
 }
-function Ka(e, t = Ga) {
+function ah(e, t = ih) {
 	let n = $(t), r = e.indexOf("#"), i = r >= 0 ? e.slice(0, r) : e, a = r >= 0 ? e.slice(r) : "";
 	return `${i}${i.includes("?") ? "&" : "?"}source=${encodeURIComponent(n)}${a}`;
 }
-function qa(e = Ga) {
+function oh(e = ih) {
 	let t = $(e);
-	return (e) => Ka(e, t);
+	return (e) => ah(e, t);
 }
 // src/annex/geodesyGdpRgp2FicheUrl.ts
-var Ja = "https://rgp.ign.fr/STATIONS/", Ya = "Fiche RGP", Xa = "Consulter la fiche station";
-function Za(e, t = Ga) {
+var sh = "https://rgp.ign.fr/STATIONS/", ch = "Fiche RGP", lh = "Consulter la fiche station";
+function uh(e, t = ih) {
 	let n = e.trim();
-	return n ? Ka(`${Ja}#${encodeURIComponent(n)}`, $(t)) : void 0;
+	return n ? ah(`${sh}#${encodeURIComponent(n)}`, $(t)) : void 0;
 }
 // src/catalog/resolveGeodesyHitAttributeCatalog.ts
-function Qa(e, t, n = I) {
+function dh(e, t, n = B) {
 	let r = e.annexLayers.find((e) => e.id === t.layerId);
-	return r ? vt({
+	return r ? z({
 		attributeKeys: r.attributeKeys,
 		titleKeys: r.titleKeys,
 		labels: n.labels
 	}) : n;
 }
 // src/wfs/geodesyWfsLoadingState.ts
-function $a(e) {
+function fh(e) {
 	if (!e) return null;
 	if (e instanceof oe) {
 		let t = e.getSource();
@@ -2547,7 +2480,7 @@ function $a(e) {
 	}
 	return e instanceof v ? e : null;
 }
-function eo(e) {
+function ph(e) {
 	let t = Q(e);
 	if (!t) return [];
 	let n = /* @__PURE__ */ new Set(), r = (e) => {
@@ -2556,27 +2489,27 @@ function eo(e) {
 			return;
 		}
 		if (!(e instanceof p)) return;
-		let t = e.get(V) === !0, i = e.get(C) === "wfs";
+		let t = e.get(G) === !0, i = e.get(C) === "wfs";
 		if (!t && !i) return;
-		let a = $a(e.getSource());
+		let a = fh(e.getSource());
 		a && n.add(a);
 	};
 	return t.getLayers().forEach(r), [...n];
 }
-function to(e) {
+function mh(e) {
 	let t = e.loading;
 	if (t === !1 || t === void 0) return 0;
 	let n = Number(t);
 	return Number.isFinite(n) ? Math.max(0, n) : 0;
 }
-function no(e) {
-	let t = eo(e).reduce((e, t) => e + to(t), 0);
+function hh(e) {
+	let t = ph(e).reduce((e, t) => e + mh(t), 0);
 	return {
 		pendingCount: t,
 		isLoading: t > 0
 	};
 }
-function ro(e, t) {
+function gh(e, t) {
 	let n = [], r = 0, i = () => {
 		t({
 			pendingCount: r,
@@ -2584,7 +2517,7 @@ function ro(e, t) {
 		});
 	}, a = () => {
 		n.forEach(de), n.length = 0, r = 0;
-		for (let t of eo(e)) n.push(t.on("featuresloadstart", () => {
+		for (let t of ph(e)) n.push(t.on("featuresloadstart", () => {
 			r += 1, i();
 		}), t.on("featuresloadend", () => {
 			r = Math.max(0, r - 1), i();
@@ -2593,7 +2526,7 @@ function ro(e, t) {
 		}));
 		i();
 	};
-	a(), eo(e).length === 0 && window.setTimeout(a, 0);
+	a(), ph(e).length === 0 && window.setTimeout(a, 0);
 	let o = [e.getLayers().on("add", (e) => {
 		e.element.get("name") === "geodesyGroup" && a();
 	}), e.getLayers().on("remove", (e) => {
@@ -2603,22 +2536,22 @@ function ro(e, t) {
 		n.forEach(de), o.forEach(de);
 	};
 }
-function io(e) {
-	let t = no(e), n = ua(e);
+function _h(e) {
+	let t = hh(e), n = up(e);
 	return {
 		pendingCount: t.pendingCount + n.pendingCount,
 		isLoading: t.isLoading || n.isLoading
 	};
 }
-function ao(e, t) {
-	let n = no(e), r = ua(e), i = () => {
+function eg(e, t) {
+	let n = hh(e), r = up(e), i = () => {
 		t({
 			pendingCount: n.pendingCount + r.pendingCount,
 			isLoading: n.isLoading || r.isLoading
 		});
-	}, a = ro(e, (e) => {
+	}, a = gh(e, (e) => {
 		n = e, i();
-	}), o = da(e, (e) => {
+	}), o = dp(e, (e) => {
 		r = e, i();
 	});
 	return i(), () => {
@@ -2626,19 +2559,19 @@ function ao(e, t) {
 	};
 }
 // src/report/geodesyPointPhotos.ts
-function oo(e, t) {
-	return F(e, t).filter(([e, t]) => P(e, t)).map(([e, n]) => {
+function tg(e, t) {
+	return R(e, t).filter(([e, t]) => I(e, t)).map(([e, n]) => {
 		let r = n.trim();
 		return {
 			key: e,
-			label: L(e, t),
+			label: V(e, t),
 			url: r,
 			displayUrl: j(r)
 		};
 	});
 }
 // src/report/geodesyPointDisplay.ts
-function so(e, t) {
+function ng(e, t) {
 	let n = e.feature.getGeometry();
 	if (n instanceof o) {
 		let [e, t] = y(n.getCoordinates());
@@ -2661,32 +2594,28 @@ function so(e, t) {
 		latitude: a
 	};
 }
-function co(e) {
-	return e.transformExternalUrl ? e.transformExternalUrl : qa($(e.externalUrlSource));
+function rg(e) {
+	return e.transformExternalUrl ? e.transformExternalUrl : oh($(e.externalUrlSource));
 }
-function lo(e, t, n) {
+function ig(e, t, n) {
 	if (n.layerId !== "GDP_RGP2") return e;
-	let r = Za(String(t.nom ?? "").trim(), $(n.externalUrlSource));
+	let r = uh(String(t.nom ?? "").trim(), $(n.externalUrlSource));
 	return r ? [...e, {
-		label: Ya,
-		value: Xa,
+		label: ch,
+		value: lh,
 		href: r
 	}] : e;
 }
-function uo(e, t, n) {
-	let r = t.trim();
-	return n.layerId === "GDP_RGP2" && e.toLowerCase() === "dispo" ? ei(r) : r;
-}
-function fo(e, t, n, r) {
-	let i = t.trim(), a = L(e, n), o = co(r);
+function ag(e, t, n, r) {
+	let i = t.trim(), a = V(e, n), o = rg(r);
 	if (r.layerId === "GDP_RGP2" && e.toLowerCase() === "dispo") return {
 		label: a,
 		value: i,
-		dispoStates: Qr(i)
+		dispoStates: lu(i)
 	};
-	if (ft(e)) {
-		let e = He(i, {
-			pictoUrlMaps: r.pictoUrlMaps ?? D,
+	if (sr(e)) {
+		let e = on(i, {
+			pictoUrlMaps: r.pictoUrlMaps ?? E,
 			layerId: r.layerId
 		});
 		return e ? {
@@ -2702,7 +2631,7 @@ function fo(e, t, n, r) {
 			isPicto: !0
 		};
 	}
-	return P(e, t) ? {
+	return I(e, t) ? {
 		label: a,
 		value: i,
 		href: o(i),
@@ -2711,18 +2640,18 @@ function fo(e, t, n, r) {
 	} : {
 		label: a,
 		value: i,
-		...dt(e, t) ? { href: o(i) } : {}
+		...F(e, t) ? { href: o(i) } : {}
 	};
 }
-function po(e, t) {
+function og(e, t) {
 	let n = e.picto ?? e.PICTO;
 	if (n == null || String(n).trim() === "") return;
-	let r = String(n).trim(), i = He(r, {
-		pictoUrlMaps: t.pictoUrlMaps ?? D,
+	let r = String(n).trim(), i = on(r, {
+		pictoUrlMaps: t.pictoUrlMaps ?? E,
 		layerId: t.layerId
 	});
 	if (!i) return;
-	let a = co(t);
+	let a = rg(t);
 	return {
 		value: r,
 		imageUrl: i,
@@ -2730,72 +2659,73 @@ function po(e, t) {
 		href: a(i)
 	};
 }
-function mo(e, t = {}) {
-	let n = t.attributeCatalog ?? I;
-	return z(F(e, n), n).map(([e, r]) => fo(e, r, n, t));
+function sg(e, t = {}) {
+	let n = t.attributeCatalog ?? B;
+	return U(R(e, n), n).map(([e, r]) => ag(e, r, n, t));
 }
-function ho(e, t = I, n = {}) {
+function cg(e, t = B, n = {}) {
 	let r = e.feature.getProperties(), i = [`Couche : ${e.layerTitle}`], a = n.layerId ?? e.layerId;
-	return z(F(r, t), t).forEach(([e, n]) => {
-		let r = uo(e, n, { layerId: a });
-		i.push(`${L(e, t)} : ${r}`);
+	return U(R(r, t), t).forEach(([e, n]) => {
+		let r = function(e, t, n) {
+			let r = t.trim();
+			return n.layerId === "GDP_RGP2" && e.toLowerCase() === "dispo" ? du(r) : r;
+		}(e, n, { layerId: a });
+		i.push(`${V(e, t)} : ${r}`);
 	}), i.join("\n");
 }
-function go(e, t) {
-	let n = t.attributeCatalog ?? I;
-	return t.geodesyCatalog ? Qa(t.geodesyCatalog, e, n) : n;
+function lg(e, t) {
+	let n = t.attributeCatalog ?? B;
+	return t.geodesyCatalog ? dh(t.geodesyCatalog, e, n) : n;
 }
-function _o(e, t = {}) {
-	let n = go(e, t), r = oo(e.feature.getProperties(), n).map((e) => e.url);
+function ug(e, t = {}) {
+	let n = lg(e, t), r = tg(e.feature.getProperties(), n).map((e) => e.url);
 	r.length !== 0 && M(r).catch(() => void 0);
 }
-function vo(e, t, n = {}) {
-	let r = go(e, n), i = e.feature.getProperties(), { longitude: a, latitude: o } = so(e, t), s = {
+function dg(e, t, n = {}) {
+	let r = lg(e, n), i = e.feature.getProperties(), { longitude: a, latitude: o } = ng(e, t), s = {
 		...n,
 		attributeCatalog: r,
 		layerId: n.layerId ?? e.layerId
-	}, c = po(i, s);
+	}, c = og(i, s);
 	return {
-		title: R(i, r),
+		title: H(i, r),
 		titlePicto: c,
 		layerTitle: e.layerTitle,
 		longitude: a,
 		latitude: o,
-		attributes: lo(mo(i, s), i, s),
-		photos: oo(i, r),
-		comment: ho(e, r, { layerId: s.layerId })
+		attributes: ig(sg(i, s), i, s),
+		photos: tg(i, r),
+		comment: cg(e, r, { layerId: s.layerId })
 	};
 }
-function yo(e, t = {}) {
-	let n = t.attributeCatalog ?? I;
+function fg(e, t = {}) {
+	let n = t.attributeCatalog ?? B;
 	return {
-		title: R(e, n),
-		titlePicto: po(e, {
+		title: H(e, n),
+		titlePicto: og(e, {
 			...t,
 			attributeCatalog: n
 		})
 	};
 }
-function bo(e, t) {
+function pg(e, t) {
 	return `${t.toFixed(5)}° N, ${e.toFixed(5)}° E`;
 }
-// src/report/geodesyPointReportContext.ts
-function xo(e) {
-	let t = e.id ?? e.ID;
-	if (t != null) return String(t).trim() || void 0;
-}
-function So(e) {
+function mg(e) {
 	let t = {};
 	for (let [n, r] of Object.entries(e)) n === "geometry" || typeof r == "object" && r || (t[n] = r);
 	return t;
 }
-function Co(e, t, n = {}) {
-	let r = So(e.feature.getProperties());
+function hg(e, t, n = {}) {
+	let r = mg(e.feature.getProperties());
 	return {
-		...vo(e, t, n),
+		...dg(e, t, n),
 		layerId: e.layerId,
 		properties: r,
-		geodesyId: xo(r)
+		geodesyId: function(e) {
+			let t = e.id ?? e.ID;
+			if (t != null) return String(t).trim() || void 0;
+		}(r)
 	};
 }
-export { ri as $, je as $n, Rt as $t, Pa as A, M as An, Dn as At, Hi as B, T as Bn, _n as Bt, Wa as C, rt as Cn, Fn as Ct, Na as D, Ye as Dn, Nn as Dt, ka as E, et as En, Pn as Et, fa as F, We as Fn, J as Ft, Ci as G, Le as Gn, Bt as Gt, ki as H, Ie as Hn, mn as Ht, ua as I, D as In, q as It, si as J, ke as Jn, Lt as Jt, wi as K, C as Kn, Gt as Kt, da as L, Ue as Ln, $t as Lt, Oa as M, j as Mn, On as Mt, Da as N, Ge as Nn, xn as Nt, Ia as O, tt as On, Ln as Ot, ya as P, O as Pn, wn as Pt, ti as Q, Ae as Qn, H as Qt, na as R, Ve as Rn, U as Rt, $ as S, dt as Sn, An as St, Ua as T, it as Tn, Mn as Tt, Di as U, Ne as Un, un as Ut, Bi as V, Me as Vn, Qt as Vt, Ti as W, w as Wn, nn as Wt, Yr as X, Ee as Xn, Ft as Xt, X as Y, Te as Yn, V as Yt, ei as Z, De as Zn, It as Zt, Ja as _, F as _n, qn as _t, ho as a, Nt as an, _e as ar, Kr as at, Ka as b, P as bn, Hn as bt, oo as c, vt as cn, he as cr, Er as ct, no as d, R as dn, ye as dr, Tr as dt, B as en, Ce as er, Qr as et, ao as f, z as fn, x as fr, _r as ft, Xa as g, mt as gn, $n as gt, Ya as h, ct as hn, pe as hr, Xn as ht, so as i, Mt as in, S as ir, Ur as it, Q as j, Qe as jn, En as jt, Fa as k, Ze as kn, jn as kt, eo as l, L as ln, ge as lr, Cr as lt, Qa as m, ht as mn, be as mr, fr as mt, vo as n, jt as nn, Se as nr, $r as nt, bo as o, I as on, fe as or, Lr as ot, ro as p, at as pn, ve as pr, gr as pt, di as q, Oe as qn, Kt as qt, yo as r, Pt as rn, xe as rr, Hr as rt, _o as s, gt as sn, b as sr, Or as st, Co as t, bt as tn, we as tr, ni as tt, io as u, yt as un, me as ur, wr as ut, Za as v, N as vn, Yn as vt, Va as w, nt as wn, In as wt, qa as x, ft as xn, Rn as xt, Ga as y, st as yn, Vn as yt, Ki as z, He as zn, gn as zt };
+export { mu as $, pt as $n, fi as $t, pm as A, M as An, ns as At, df as B, gt as Bn, lo as Bt, rh as C, tr as Cn, us as Ct, fm as D, fn as Dn, cs as Dt, cm as E, _n as En, ls as Et, fp as F, cn as Fn, J as Ft, fd as G, en as Gn, mi as Gt, _d as H, _t as Hn, so as Ht, up as I, E as In, q as It, _u as J, dt as Jn, di as Jt, pd as K, C as Kn, ta as Kt, dp as L, sn as Ln, ua as Lt, sm as M, j as Mn, rs as Mt, om as N, ln as Nn, mo as Nt, hm as O, er as On, fs as Ot, em as P, D as Pn, _o as Pt, fu as Q, ft as Qn, K as Qt, ip as R, an as Rn, ca as Rt, $ as S, F as Sn, as as St, nh as T, nr as Tn, ss as Tt, gd as U, w as Un, no as Ut, lf as V, mt as Vn, la as Vt, md as W, ht as Wn, da as Wt, su as X, ct as Xn, li as Xt, X as Y, st as Yn, G as Yt, du as Z, lt as Zn, ui as Zt, sh as _, R as _n, tc as _t, cg as a, si as an, _e as ar, iu as at, ah as b, I as bn, hs as bt, tg as c, z as cn, he as cr, cl as ct, hh as d, H as dn, tt as dr, sl as dt, W as en, at as er, lu as et, eg as f, U as fn, x as fr, el as ft, lh as g, cr as gn, sc as gt, ch as h, or as hn, pe as hr, ic as ht, ng as i, oi as in, S as ir, nu as it, Q as j, hn as jn, ts as jt, mm as k, mn as kn, os as kt, ph as l, V as ln, ge as lr, al as lt, dh as m, lr as mn, nt as mr, hc as mt, dg as n, ai as nn, it as nr, uu as nt, pg as o, B as on, fe as or, hl as ot, gh as p, rr as pn, et as pr, _c as pt, nd as q, ut as qn, na as qt, fg as r, ci as rn, rt as rr, tu as rt, ug as s, ur as sn, b as sr, ul as st, hg as t, pr as tn, ot as tr, pu as tt, _h as u, fr as un, me as ur, ol as ut, uh as v, P as vn, rc as vt, eh as w, N as wn, ds as wt, oh as x, sr as xn, ps as xt, ih as y, ar as yn, ms as yt, pf as z, on as zn, co as zt };

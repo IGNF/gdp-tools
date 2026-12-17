@@ -1,9 +1,9 @@
-import { A as e, At as t, Bt as n, C as r, E as i, It as a, M as o, O as s, Pt as c, T as l, Ut as u, ct as d, dt as f, en as p, f as m, jt as h, lt as g, mt as _, n as v, nn as y, o as b, pt as x, s as S, t as C, ut as w } from "./geodesyPointReportContext-I2Vg6nVJ.js";
-import T from "ol/geom/Point";
-import { listen as E, unlistenByKey as D } from "ol/events";
-import { toLonLat as O } from "ol/proj";
-import { jsx as k, jsxs as A } from "react/jsx-runtime";
-import { useCallback as j, useEffect as M, useMemo as N, useRef as P, useState as F } from "react";
+import { A as e, At as t, Bt as n, C as r, E as i, It as a, M as o, O as s, Pt as c, T as l, Ut as u, ct as d, dt as f, en as p, f as m, jt as h, lt as g, mt as _, n as v, nn as y, o as b, pt as x, s as S, t as C, ut as w } from "./geodesyPointReportContext-BdR-Ge_R.js";
+import { jsx as T, jsxs as E } from "react/jsx-runtime";
+import { useCallback as D, useEffect as O, useMemo as k, useRef as A, useState as j } from "react";
+import { listen as M, unlistenByKey as N } from "ol/events";
+import { toLonLat as P } from "ol/proj";
+import F from "ol/geom/Point";
 var I = {
 	switcher: "_switcher_jknvk_1",
 	groupLabel: "_groupLabel_jknvk_9",
@@ -41,43 +41,40 @@ var I = {
 	select: "_select_1eyrw_64",
 	clearButton: "_clearButton_1eyrw_80"
 };
-// src/react/MapLayerSwitcher.tsx
-function B(e, t) {
-	return e.mode === "single" ? e.activeId === t : !!e.activeIds[t];
-}
-function V(e, t) {
-	e.mode === "single" ? e.onActiveIdChange(t) : e.onToggle(t);
-}
-function H(e) {
+function B(e) {
 	let { options: t, groupLabel: n, className: r } = e, i = r ? `${I.switcher} ${r}` : I.switcher;
-	return /* @__PURE__ */ A("div", {
+	return /* @__PURE__ */ E("div", {
 		className: i,
 		role: "group",
 		"aria-label": n,
-		children: [n ? /* @__PURE__ */ k("span", {
+		children: [n ? /* @__PURE__ */ T("span", {
 			className: I.groupLabel,
 			children: n
 		}) : null, t.map((t) => {
-			let n = B(e, t.id);
-			return /* @__PURE__ */ k("button", {
+			let n = function(e, t) {
+				return e.mode === "single" ? e.activeId === t : !!e.activeIds[t];
+			}(e, t.id);
+			return /* @__PURE__ */ T("button", {
 				type: "button",
 				title: t.title,
 				className: `${I.layerButton} ${n ? I.layerButtonActive : ""}`,
 				"aria-pressed": e.mode === "multiple" ? n : void 0,
-				onClick: () => V(e, t.id),
+				onClick: () => function(e, t) {
+					e.mode === "single" ? e.onActiveIdChange(t) : e.onToggle(t);
+				}(e, t.id),
 				children: t.label
 			}, t.id);
 		})]
 	});
 }
 // src/react/GeodesyLayerSwitcher.tsx
-function U({ visibility: e, onToggle: t, catalog: n = p, groupLabel: r = "Géodésie", className: i }) {
+function V({ visibility: e, onToggle: t, catalog: n = p, groupLabel: r = "Géodésie", className: i }) {
 	let a = n.uiLayers.map((e) => ({
 		id: e.id,
 		label: e.shortLabel,
 		title: e.title
 	})), o = Object.fromEntries(a.map((t) => [t.id, e[t.id] ?? !1]));
-	return /* @__PURE__ */ k(H, {
+	return /* @__PURE__ */ T(B, {
 		mode: "multiple",
 		groupLabel: r,
 		options: a,
@@ -87,29 +84,29 @@ function U({ visibility: e, onToggle: t, catalog: n = p, groupLabel: r = "Géod�
 	});
 }
 // src/react/GeodesyPointDetails.tsx
-function W({ states: e }) {
-	return /* @__PURE__ */ k("span", {
+function H({ states: e }) {
+	return /* @__PURE__ */ T("span", {
 		className: L.dispoStates,
 		role: "img",
 		"aria-label": "Disponibilité",
-		children: e.map((e, t) => /* @__PURE__ */ k("span", {
+		children: e.map((e, t) => /* @__PURE__ */ T("span", {
 			className: e === "available" ? L.dispoDotAvailable : L.dispoDotUnavailable,
 			"aria-hidden": "true"
 		}, `${e}-${t}`))
 	});
 }
-function G({ attribute: e }) {
-	let [t, n] = F(!1), r = e.displayImageUrl ?? e.imageUrl;
-	return e.dispoStates?.length ? /* @__PURE__ */ k(W, { states: e.dispoStates }) : r && !t ? /* @__PURE__ */ A("div", {
+function U({ attribute: e }) {
+	let [t, n] = j(!1), r = e.displayImageUrl ?? e.imageUrl;
+	return e.dispoStates?.length ? /* @__PURE__ */ T(H, { states: e.dispoStates }) : r && !t ? /* @__PURE__ */ E("div", {
 		className: L.imageBlock,
 		children: [
-			/* @__PURE__ */ k("a", {
+			/* @__PURE__ */ T("a", {
 				href: e.href ?? r,
 				target: "_blank",
 				rel: "noopener noreferrer",
 				className: L.imageLink,
 				title: `Ouvrir ${e.label}`,
-				children: /* @__PURE__ */ k("img", {
+				children: /* @__PURE__ */ T("img", {
 					src: r,
 					alt: e.label,
 					className: L.imageThumb,
@@ -117,11 +114,11 @@ function G({ attribute: e }) {
 					onError: () => n(!0)
 				})
 			}),
-			e.isPicto ? /* @__PURE__ */ k("span", {
+			e.isPicto ? /* @__PURE__ */ T("span", {
 				className: L.pictoCode,
 				children: e.value
 			}) : null,
-			e.href && !e.isPicto ? /* @__PURE__ */ k("a", {
+			e.href && !e.isPicto ? /* @__PURE__ */ T("a", {
 				href: e.href,
 				target: "_blank",
 				rel: "noopener noreferrer",
@@ -129,17 +126,17 @@ function G({ attribute: e }) {
 				children: "Ouvrir l'image"
 			}) : null
 		]
-	}) : e.href ? /* @__PURE__ */ k("a", {
+	}) : e.href ? /* @__PURE__ */ T("a", {
 		href: e.href,
 		target: "_blank",
 		rel: "noopener noreferrer",
 		children: e.value
 	}) : e.value;
 }
-function K({ layerTitle: e, longitude: t, latitude: n, attributes: r, showMeta: i = !0 }) {
-	return /* @__PURE__ */ A("div", {
+function W({ layerTitle: e, longitude: t, latitude: n, attributes: r, showMeta: i = !0 }) {
+	return /* @__PURE__ */ E("div", {
 		className: L.details,
-		children: [i ? /* @__PURE__ */ A("p", {
+		children: [i ? /* @__PURE__ */ E("p", {
 			className: L.meta,
 			children: [
 				e,
@@ -149,64 +146,64 @@ function K({ layerTitle: e, longitude: t, latitude: n, attributes: r, showMeta: 
 				t.toFixed(5),
 				"° E"
 			]
-		}) : null, r.length > 0 ? /* @__PURE__ */ k("dl", {
+		}) : null, r.length > 0 ? /* @__PURE__ */ T("dl", {
 			className: L.attributeList,
-			children: r.map((e, t) => /* @__PURE__ */ A("div", {
+			children: r.map((e, t) => /* @__PURE__ */ E("div", {
 				className: L.attributeRow,
-				children: [/* @__PURE__ */ k("dt", { children: e.label }), /* @__PURE__ */ k("dd", { children: /* @__PURE__ */ k(G, { attribute: e }) })]
+				children: [/* @__PURE__ */ T("dt", { children: e.label }), /* @__PURE__ */ T("dd", { children: /* @__PURE__ */ T(U, { attribute: e }) })]
 			}, `${e.label}-${e.value}-${t}`))
-		}) : /* @__PURE__ */ k("p", {
+		}) : /* @__PURE__ */ T("p", {
 			className: L.empty,
 			children: "Aucun attribut disponible pour ce point."
 		})]
 	});
 }
 // src/react/GeodesyPointTitle.tsx
-function q({ title: e, picto: t, className: n }) {
-	let [r, i] = F(!1), a = t?.displayImageUrl ?? t?.imageUrl, o = t && a && !r;
-	return /* @__PURE__ */ A("span", {
+function G({ title: e, picto: t, className: n }) {
+	let [r, i] = j(!1), a = t?.displayImageUrl ?? t?.imageUrl, o = t && a && !r;
+	return /* @__PURE__ */ E("span", {
 		className: [R.titleRow, n].filter(Boolean).join(" "),
-		children: [o ? /* @__PURE__ */ k("img", {
+		children: [o ? /* @__PURE__ */ T("img", {
 			src: a,
 			alt: "",
 			className: R.titlePicto,
 			loading: "lazy",
 			onError: () => i(!0)
-		}) : null, /* @__PURE__ */ k("span", {
+		}) : null, /* @__PURE__ */ T("span", {
 			className: R.titleText,
 			children: e
 		})]
 	});
 }
 // src/react/GeodesyWfsAttributeFiltersPanel.tsx
-function J(e, t, n) {
+function K(e, t, n) {
 	return {
 		...e,
 		[t]: n
 	};
 }
-function Y({ definition: e, value: t, onChange: n }) {
+function q({ definition: e, value: t, onChange: n }) {
 	let r = e.trueLabel ?? "Oui", i = e.falseLabel ?? "Non";
-	return /* @__PURE__ */ A("div", {
+	return /* @__PURE__ */ E("div", {
 		className: z.segmented,
 		role: "group",
 		"aria-label": e.title,
 		children: [
-			/* @__PURE__ */ k("button", {
+			/* @__PURE__ */ T("button", {
 				type: "button",
 				className: z.segment,
 				"data-active": t == null ? "true" : void 0,
 				onClick: () => n(null),
 				children: "Tous"
 			}),
-			/* @__PURE__ */ k("button", {
+			/* @__PURE__ */ T("button", {
 				type: "button",
 				className: z.segment,
 				"data-active": t === !0 ? "true" : void 0,
 				onClick: () => n(!0),
 				children: r
 			}),
-			/* @__PURE__ */ k("button", {
+			/* @__PURE__ */ T("button", {
 				type: "button",
 				className: z.segment,
 				"data-active": t === !1 ? "true" : void 0,
@@ -216,20 +213,20 @@ function Y({ definition: e, value: t, onChange: n }) {
 		]
 	});
 }
-function X({ value: e, onChange: t }) {
+function J({ value: e, onChange: t }) {
 	let n = typeof e == "string", r = (n) => {
 		n ? typeof e == "string" && e.length > 0 ? t(e) : t((/* @__PURE__ */ new Date()).toISOString().slice(0, 10)) : t(null);
 	};
-	return /* @__PURE__ */ A("div", {
+	return /* @__PURE__ */ E("div", {
 		className: z.dateRow,
-		children: [/* @__PURE__ */ A("label", {
+		children: [/* @__PURE__ */ E("label", {
 			className: z.checkboxLabel,
-			children: [/* @__PURE__ */ k("input", {
+			children: [/* @__PURE__ */ T("input", {
 				type: "checkbox",
 				checked: n,
 				onChange: (e) => r(e.target.checked)
 			}), "Activer"]
-		}), /* @__PURE__ */ k("input", {
+		}), /* @__PURE__ */ T("input", {
 			type: "date",
 			className: z.dateInput,
 			value: typeof e == "string" ? e : "",
@@ -238,18 +235,18 @@ function X({ value: e, onChange: t }) {
 		})]
 	});
 }
-function ee({ definition: e, value: t, onChange: n }) {
+function Y({ definition: e, value: t, onChange: n }) {
 	let r = typeof t == "string";
-	return /* @__PURE__ */ A("div", {
+	return /* @__PURE__ */ E("div", {
 		className: z.textRow,
-		children: [/* @__PURE__ */ A("label", {
+		children: [/* @__PURE__ */ E("label", {
 			className: z.checkboxLabel,
-			children: [/* @__PURE__ */ k("input", {
+			children: [/* @__PURE__ */ T("input", {
 				type: "checkbox",
 				checked: r,
 				onChange: (e) => n(e.target.checked ? String(t ?? "") : null)
 			}), "Activer"]
-		}), /* @__PURE__ */ k("input", {
+		}), /* @__PURE__ */ T("input", {
 			type: "text",
 			className: z.textInput,
 			value: typeof t == "string" ? t : "",
@@ -259,30 +256,30 @@ function ee({ definition: e, value: t, onChange: n }) {
 		})]
 	});
 }
-function te({ definition: e, value: t, onChange: n }) {
-	return /* @__PURE__ */ A("select", {
+function X({ definition: e, value: t, onChange: n }) {
+	return /* @__PURE__ */ E("select", {
 		className: z.select,
 		value: typeof t == "string" ? t : "",
 		onChange: (e) => n(e.target.value || null),
-		children: [/* @__PURE__ */ k("option", {
+		children: [/* @__PURE__ */ T("option", {
 			value: "",
 			children: "Tous"
-		}), e.options.map((e) => /* @__PURE__ */ k("option", {
+		}), e.options.map((e) => /* @__PURE__ */ T("option", {
 			value: e.value,
 			children: e.label
 		}, e.value))]
 	});
 }
-function ne({ definition: e, value: t, onChange: n }) {
+function ee({ definition: e, value: t, onChange: n }) {
 	let r = u(e, t), i = (t) => {
 		let i = new Set(r);
 		i.has(t) ? i.delete(t) : i.add(t), i.size === 0 ? n("") : i.size === e.options.length ? n(null) : n([...i].join(","));
 	};
-	return /* @__PURE__ */ k("div", {
+	return /* @__PURE__ */ T("div", {
 		className: z.segmented,
 		role: "group",
 		"aria-label": e.title,
-		children: e.options.map((e) => /* @__PURE__ */ k("button", {
+		children: e.options.map((e) => /* @__PURE__ */ T("button", {
 			type: "button",
 			className: z.segment,
 			"data-active": r.has(e.value) ? "true" : void 0,
@@ -292,61 +289,49 @@ function ne({ definition: e, value: t, onChange: n }) {
 		}, e.value))
 	});
 }
-function re({ filters: e, values: t, onChange: n, onClear: r, className: i }) {
-	return e.length ? /* @__PURE__ */ A("div", {
+function te({ filters: e, values: t, onChange: n, onClear: r, className: i }) {
+	return e.length ? /* @__PURE__ */ E("div", {
 		className: [z.panel, i].filter(Boolean).join(" "),
-		children: [e.map((e) => /* @__PURE__ */ A("div", {
+		children: [e.map((e) => /* @__PURE__ */ E("div", {
 			className: z.filterRow,
 			children: [
-				/* @__PURE__ */ k("span", {
+				/* @__PURE__ */ T("span", {
 					className: z.filterLabel,
 					children: e.title
 				}),
-				e.type === "boolean" ? /* @__PURE__ */ k(Y, {
+				e.type === "boolean" ? /* @__PURE__ */ T(q, {
 					definition: e,
 					value: t[e.id],
-					onChange: (r) => n(J(t, e.id, r))
+					onChange: (r) => n(K(t, e.id, r))
 				}) : null,
-				e.type === "date" ? /* @__PURE__ */ k(X, {
+				e.type === "date" ? /* @__PURE__ */ T(J, {
 					definition: e,
 					value: t[e.id],
-					onChange: (r) => n(J(t, e.id, r))
+					onChange: (r) => n(K(t, e.id, r))
 				}) : null,
-				e.type === "text" ? /* @__PURE__ */ k(ee, {
+				e.type === "text" ? /* @__PURE__ */ T(Y, {
 					definition: e,
 					value: t[e.id],
-					onChange: (r) => n(J(t, e.id, r))
+					onChange: (r) => n(K(t, e.id, r))
 				}) : null,
-				e.type === "choice" ? /* @__PURE__ */ k(te, {
+				e.type === "choice" ? /* @__PURE__ */ T(X, {
 					definition: e,
 					value: t[e.id],
-					onChange: (r) => n(J(t, e.id, r))
+					onChange: (r) => n(K(t, e.id, r))
 				}) : null,
-				e.type === "multiChoice" ? /* @__PURE__ */ k(ne, {
+				e.type === "multiChoice" ? /* @__PURE__ */ T(ee, {
 					definition: e,
 					value: t[e.id],
-					onChange: (r) => n(J(t, e.id, r))
+					onChange: (r) => n(K(t, e.id, r))
 				}) : null
 			]
-		}, e.id)), r ? /* @__PURE__ */ k("button", {
+		}, e.id)), r ? /* @__PURE__ */ T("button", {
 			type: "button",
 			className: z.clearButton,
 			onClick: r,
 			children: "Réinitialiser les filtres"
 		}) : null]
 	}) : null;
-}
-// src/react/useGeodesyMapClick.ts
-function ie(e) {
-	let [t, n] = O(e);
-	return {
-		kind: "coordinate",
-		coordinate: {
-			longitude: t,
-			latitude: n,
-			subtitle: b(t, n)
-		}
-	};
 }
 function Z(e, t, n) {
 	return S(e, n), {
@@ -367,10 +352,10 @@ function Q(e, t) {
 		pictoUrlMaps: t.pictoUrlMaps
 	};
 }
-function ae(e, n = {}) {
-	let { enabled: r = !0, isMapReady: i = !1, query: a, attributeCatalog: o, externalUrlSource: l, transformExternalUrl: u, pictoUrlMaps: p } = n, [m, v] = F(null), y = j(() => {
+function ne(e, n = {}) {
+	let { enabled: r = !0, isMapReady: i = !1, query: a, attributeCatalog: o, externalUrlSource: l, transformExternalUrl: u, pictoUrlMaps: p } = n, [m, v] = j(null), y = D(() => {
 		e && t(e), v(null);
-	}, [e]), b = j(async (t) => {
+	}, [e]), S = D(async (t) => {
 		if (!e) return !1;
 		let n = e.getPixelFromCoordinate(t);
 		if (!n) return !1;
@@ -391,12 +376,12 @@ function ae(e, n = {}) {
 		u,
 		p
 	]);
-	return M(() => {
+	return O(() => {
 		if (!e || !r || !i) return;
 		let t = 0, n = !1, d = h(e), m = d?.on("select", (r) => {
 			let i = r, s = i.selected[0];
 			if (!s || !c(s)) return;
-			let d = i.mapBrowserEvent, f = s.getGeometry(), m = d?.coordinate ?? (f instanceof T ? f.getCoordinates() : void 0);
+			let d = i.mapBrowserEvent, f = s.getGeometry(), m = d?.coordinate ?? (f instanceof F ? f.getCoordinates() : void 0);
 			if (!m) return;
 			let h = Q(e, {
 				attributeCatalog: o,
@@ -405,7 +390,7 @@ function ae(e, n = {}) {
 				pictoUrlMaps: p
 			}), _ = g(e, s, m, a?.wfs);
 			_ && (n = !0, t += 1, v(Z(_, m, h)));
-		}), y = E(e, "singleclick", (r) => {
+		}), y = M(e, "singleclick", (r) => {
 			let i = r;
 			if (n) {
 				n = !1;
@@ -432,7 +417,17 @@ function ae(e, n = {}) {
 				if (w(e, i.pixel, a?.wfs)) return;
 			}
 			(async () => {
-				let n = ++t, r = ie(i.coordinate);
+				let n = ++t, r = function(e) {
+					let [t, n] = P(e);
+					return {
+						kind: "coordinate",
+						coordinate: {
+							longitude: t,
+							latitude: n,
+							subtitle: b(t, n)
+						}
+					};
+				}(i.coordinate);
 				try {
 					if (v(r), !s(e)) return;
 					let o = await _(e, i.coordinate, a?.wms);
@@ -458,7 +453,7 @@ function ae(e, n = {}) {
 			})();
 		});
 		return () => {
-			t += 1, m && D(m), D(y);
+			t += 1, m && N(m), N(y);
 		};
 	}, [
 		o,
@@ -472,12 +467,12 @@ function ae(e, n = {}) {
 	]), {
 		pendingClick: m,
 		clearPendingClick: y,
-		openAtCoordinate: b
+		openAtCoordinate: S
 	};
 }
 // src/react/useGeodesyOnMap.ts
-function oe(t, a = {}) {
-	let { catalog: s, initialActive: c = ["RBF"], initialWfsAttributeFilterValues: u, popup: d, layers: f, layerIds: p, uiLayerIds: m, dataLayerId: h, networkLayerIds: g, wmsUrl: _, wmsGpOlExt: v, attributes: b, attributeKeys: x, excludedKeys: S, titleKeys: C, labels: w, wfsLayers: T, wfsLayerIds: E, wfsUiLayerIds: D, wfsUrl: O, wfsApiKey: k, wfsDataProjection: A, wfsBboxPaddingRatio: P, wfsUseCacheBuster: I, wfsCluster: L, wfsDomainLayers: R, wfsDomainSourceLayerId: z, wfsAttributeFilters: B, annexLayers: V, annexLayerIds: H, annexUiLayerIds: U } = a, W = N(() => s ?? y({
+function re(t, a = {}) {
+	let { catalog: s, initialActive: c = ["RBF"], initialWfsAttributeFilterValues: u, popup: d, layers: f, layerIds: p, uiLayerIds: m, dataLayerId: h, networkLayerIds: g, wmsUrl: _, wmsGpOlExt: v, attributes: b, attributeKeys: x, excludedKeys: S, titleKeys: C, labels: w, wfsLayers: T, wfsLayerIds: E, wfsUiLayerIds: A, wfsUrl: M, wfsApiKey: N, wfsDataProjection: P, wfsBboxPaddingRatio: F, wfsUseCacheBuster: I, wfsCluster: L, wfsDomainLayers: R, wfsDomainSourceLayerId: z, wfsAttributeFilters: B, annexLayers: V, annexLayerIds: H, annexUiLayerIds: U } = a, W = k(() => s ?? y({
 		layers: f,
 		layerIds: p,
 		uiLayerIds: m,
@@ -492,11 +487,11 @@ function oe(t, a = {}) {
 		labels: w,
 		wfsLayers: T,
 		wfsLayerIds: E,
-		wfsUiLayerIds: D,
-		wfsUrl: O,
-		wfsApiKey: k,
-		wfsDataProjection: A,
-		wfsBboxPaddingRatio: P,
+		wfsUiLayerIds: A,
+		wfsUrl: M,
+		wfsApiKey: N,
+		wfsDataProjection: P,
+		wfsBboxPaddingRatio: F,
 		wfsUseCacheBuster: I,
 		wfsCluster: L,
 		wfsDomainLayers: R,
@@ -521,11 +516,11 @@ function oe(t, a = {}) {
 		w,
 		T,
 		E,
-		D,
-		O,
-		k,
 		A,
+		M,
+		N,
 		P,
+		F,
 		I,
 		L,
 		R,
@@ -534,8 +529,8 @@ function oe(t, a = {}) {
 		V,
 		H,
 		U
-	]), G = N(() => W.wfsDomainLayers.length > 0 ? W.wfsDomainLayers : W.wfsUiLayers, [W.wfsDomainLayers, W.wfsUiLayers]), [K, q] = F(() => i(c, W)), [J, Y] = F(() => u ?? n(W.wfsAttributeFilters));
-	M(() => {
+	]), G = k(() => W.wfsDomainLayers.length > 0 ? W.wfsDomainLayers : W.wfsUiLayers, [W.wfsDomainLayers, W.wfsUiLayers]), [K, q] = j(() => i(c, W)), [J, Y] = j(() => u ?? n(W.wfsAttributeFilters));
+	O(() => {
 		if (t) return o(t, {
 			catalog: W,
 			visibility: K,
@@ -546,12 +541,12 @@ function oe(t, a = {}) {
 		t,
 		d,
 		W
-	]), M(() => {
+	]), O(() => {
 		t && e(t, K);
-	}, [t, K]), M(() => {
+	}, [t, K]), O(() => {
 		t && l(t, J);
 	}, [t, J]);
-	let X = j((e) => {
+	let X = D((e) => {
 		let t = W.uiLayers.some((t) => t.id === e) || W.wfsUiLayers.some((t) => t.id === e) || W.wfsDomainLayers.some((t) => t.id === e) || W.annexUiLayers.some((t) => t.id === e);
 		q((n) => ({
 			...n,
@@ -562,13 +557,13 @@ function oe(t, a = {}) {
 		W.wfsUiLayers,
 		W.wfsDomainLayers,
 		W.annexUiLayers
-	]), ee = j((e) => {
+	]), ee = D((e) => {
 		q(e);
-	}, []), te = j((e) => {
+	}, []), te = D((e) => {
 		Y(e);
-	}, []), ne = j(() => {
+	}, []), Z = D(() => {
 		Y(n(W.wfsAttributeFilters)), t && r(t);
-	}, [W.wfsAttributeFilters, t]), re = N(() => [
+	}, [W.wfsAttributeFilters, t]), Q = k(() => [
 		...W.uiLayers.filter((e) => K[e.id]).map((e) => e.shortLabel),
 		...G.filter((e) => K[e.id]).map((e) => e.shortLabel),
 		...W.annexUiLayers.filter((e) => K[e.id]).map((e) => e.shortLabel)
@@ -586,27 +581,27 @@ function oe(t, a = {}) {
 		visibility: K,
 		wfsAttributeFilterValues: J,
 		setWfsAttributeFilterValues: te,
-		clearWfsAttributeFilterValues: ne,
+		clearWfsAttributeFilterValues: Z,
 		toggleLayer: X,
 		setVisibility: ee,
-		activeLabels: re
+		activeLabels: Q
 	};
 }
 // src/react/useGeodesyWfsLoading.ts
-var se = 400;
-function ce(e, t) {
+var ie = 400;
+function ae(e, t) {
 	return e.layers.some((n) => n.id !== e.dataLayerId && t[n.id]) ? !0 : (e.wfsDomainLayers.length > 0 ? e.wfsDomainLayers : e.wfsLayers).some((e) => t[e.id]);
 }
 function $(e) {
 	return e === null ? 0 : Date.now() - e;
 }
-function le(e, t) {
-	let { catalog: n, visibility: r, showIndicator: i = !0, showAfterMs: a = 0 } = t, o = i && ce(n, r), s = P(null), c = P(null), l = P(null), u = P(!1), d = P(!1), [f, p] = F({
+function oe(e, t) {
+	let { catalog: n, visibility: r, showIndicator: i = !0, showAfterMs: a = 0 } = t, o = i && ae(n, r), s = A(null), c = A(null), l = A(null), u = A(!1), d = A(!1), [f, p] = j({
 		pendingCount: 0,
 		isLoading: !1,
 		elapsedMs: 0
 	});
-	return M(() => {
+	return O(() => {
 		if (!e || !o) {
 			u.current = !1, d.current = !1, s.current = null, c.current !== null && (window.clearTimeout(c.current), c.current = null), l.current !== null && (window.clearTimeout(l.current), l.current = null), p({
 				pendingCount: 0,
@@ -638,22 +633,22 @@ function le(e, t) {
 				});
 				return;
 			}
-			let t = s.current, n = $(t), r = Math.max(0, se - n);
-			r === 0 ? (s.current = null, d.current = !1, p({
+			let t = $(s.current), n = Math.max(0, ie - t);
+			n === 0 ? (s.current = null, d.current = !1, p({
 				...e,
 				elapsedMs: 0
 			})) : (p((e) => ({
 				...e,
 				pendingCount: 0,
 				isLoading: !0,
-				elapsedMs: n
+				elapsedMs: t
 			})), c.current = window.setTimeout(() => {
 				s.current = null, d.current = !1, c.current = null, p({
 					pendingCount: 0,
 					isLoading: !1,
 					elapsedMs: 0
 				});
-			}, r));
+			}, n));
 		});
 		return () => {
 			t(), u.current = !1, c.current !== null && (window.clearTimeout(c.current), c.current = null), l.current !== null && (window.clearTimeout(l.current), l.current = null);
@@ -663,7 +658,7 @@ function le(e, t) {
 		o,
 		n,
 		a
-	]), M(() => {
+	]), O(() => {
 		if (!f.isLoading) return;
 		let e = window.setInterval(() => {
 			let e = s.current;
@@ -677,4 +672,4 @@ function le(e, t) {
 		};
 	}, [f.isLoading]), f;
 }
-export { U as GeodesyLayerSwitcher, K as GeodesyPointDetails, q as GeodesyPointTitle, re as GeodesyWfsAttributeFiltersPanel, H as MapLayerSwitcher, ae as useGeodesyMapClick, oe as useGeodesyOnMap, le as useGeodesyWfsLoading };
+export { V as GeodesyLayerSwitcher, W as GeodesyPointDetails, G as GeodesyPointTitle, te as GeodesyWfsAttributeFiltersPanel, B as MapLayerSwitcher, ne as useGeodesyMapClick, re as useGeodesyOnMap, oe as useGeodesyWfsLoading };

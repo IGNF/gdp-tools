@@ -68,7 +68,10 @@ function parseAnnexPayload(
 }
 
 async function fetchAnnexPayload(url: string): Promise<string> {
-  const response = await fetchWithTimeout(url, { credentials: 'omit' });
+  // `no-cache` : le serveur annonce un `max-age` de 21 jours sur ces fichiers, que le cache HTTP
+  // du navigateur / WebView servirait tel quel. On force une revalidation à chaque requête :
+  // réponse 304 légère (via ETag) si le fichier n'a pas changé, sinon nouveau contenu.
+  const response = await fetchWithTimeout(url, { credentials: 'omit', cache: 'no-cache' });
   if (!response.ok) {
     throw new Error(`[gdp-tools] Annex fetch failed (${response.status}) for ${url}`);
   }
